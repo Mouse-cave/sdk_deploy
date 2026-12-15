@@ -1,0 +1,64 @@
+## flags.json
+
+{
+  "compiler": "aarch64-linux-gnu-g++-13",
+  "SDK": [
+    "-O3",
+    "-DNDEBUG",
+    "-std=gnu++17",
+    "-w",
+    "-fPIC"
+  ],
+  "drdds__rosidl_generator_c": [
+    "-std=gnu11",
+    "-fPIC",
+    "-Wall"
+  ],
+  "drdds__rosidl_typesupport_c": [
+    "-std=gnu++17",
+    "-fPIC",
+    "-Wall"
+  ],
+  "drdds__rosidl_typesupport_introspection_c": [
+    "-std=gnu11",
+    "-fPIC",
+    "-Wall"
+  ],
+  "drdds__rosidl_typesupport_fastrtps_c": [
+    "-std=gnu++17",
+    "-fPIC",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic"
+  ]
+}
+
+## generated-files.json
+
+{
+  "generator_c": 148,
+  "typesupport_c": 21,
+  "typesupport_introspection_c": 43,
+  "typesupport_fastrtps_c": 43,
+  "generator_type_description": 24
+}
+
+## loopback.log
+
+$ bash -ec 'source "$1"; exec python3 "$2" "$3"' loopback /tmp/s10-iq_o0fxu/original/install/setup.bash /tmp/fast/src/S10_sdk_deploy/onboard/checks/loopback.py /tmp/s10-iq_o0fxu/device
+callback mask 63
+PASS: five input topics, empty and populated battery, typed reply, unsubscribe, SIGINT
+
+## policy.log
+
+$ /usr/bin/python3 /tmp/fast/src/S10_sdk_deploy/onboard/checks/policy.py /tmp/scheduled-five/pair-5/original/clean.bin /tmp/scheduled-five/pair-5/original/edit.bin /tmp/scheduled-five/pair-5/device/clean.bin /tmp/scheduled-five/pair-5/device/edit.bin /tmp/scheduled-five/pair-5/device/restore.bin
+PASS: 192 frames x 16 axes x 5 fields, original/edited/restored, including frames 149 and 150
+
+## Inference SHA-256
+
+52ba322e073244cacc3e9b6f45ec7e0e76fa09e9d4a4be9c0adce20f66176f8e  device/clean.bin
+314c637fe75a5ae09edddcbadf6fbf8b39a402275a3b82b8484d9cf28ff3019f  device/edit.bin
+52ba322e073244cacc3e9b6f45ec7e0e76fa09e9d4a4be9c0adce20f66176f8e  device/restore.bin
+52ba322e073244cacc3e9b6f45ec7e0e76fa09e9d4a4be9c0adce20f66176f8e  original/clean.bin
+314c637fe75a5ae09edddcbadf6fbf8b39a402275a3b82b8484d9cf28ff3019f  original/edit.bin
+52ba322e073244cacc3e9b6f45ec7e0e76fa09e9d4a4be9c0adce20f66176f8e  original/restore.bin

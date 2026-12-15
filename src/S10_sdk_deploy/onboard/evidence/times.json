@@ -1,0 +1,384 @@
+{
+  "jobs": 4,
+  "commands": {
+    "original": [
+      "colcon",
+      "build",
+      "--packages-up-to",
+      "s10_sdk_deploy",
+      "--cmake-args",
+      "-DBUILD_PLATFORM=arm"
+    ],
+    "device": [
+      "make",
+      "-j4",
+      "-f",
+      "src/S10_sdk_deploy/onboard/Makefile"
+    ]
+  },
+  "arch": "aarch64",
+  "ros": "jazzy",
+  "pairs": [
+    {
+      "order": [
+        "original",
+        "device"
+      ],
+      "original": {
+        "clean": {
+          "seconds": 20.336481,
+          "installed_sha256": "0ab38f848828c582862c8aac0796cee0118fcbb4277ec4050e635ba679972487",
+          "compiled_objects": 219
+        },
+        "edit": {
+          "seconds": 12.176826,
+          "rebuilt": [
+            "build/s10_sdk_deploy/CMakeFiles/rl_deploy.dir/main.cpp.o"
+          ],
+          "installed_sha256": "e78d1b2e921084a91a4c39c26260f51d88620cdfd51101c5cb7ae933526244f5"
+        },
+        "restore": {
+          "seconds": 12.622973,
+          "rebuilt": [
+            "build/s10_sdk_deploy/CMakeFiles/rl_deploy.dir/main.cpp.o"
+          ],
+          "installed_sha256": "0ab38f848828c582862c8aac0796cee0118fcbb4277ec4050e635ba679972487"
+        }
+      },
+      "device": {
+        "clean": {
+          "seconds": 3.508188,
+          "installed_sha256": "d9b7640c6c8d56ddc593cfd23d71dd73c7e79345514be8bc0b70de2827a54354",
+          "compiled_objects": 32
+        },
+        "edit": {
+          "seconds": 0.183274,
+          "rebuilt": [
+            "build/s10_onboard/core/gains.o"
+          ],
+          "installed_sha256": "ddf6cd68b061a502aba2569103795ddac6322a145eee71bee4fa37517720a63b"
+        },
+        "restore": {
+          "seconds": 0.177984,
+          "rebuilt": [
+            "build/s10_onboard/core/gains.o"
+          ],
+          "installed_sha256": "d9b7640c6c8d56ddc593cfd23d71dd73c7e79345514be8bc0b70de2827a54354"
+        }
+      },
+      "clean_ratio": 0.1725071,
+      "edit_ratio": 0.015051
+    },
+    {
+      "order": [
+        "device",
+        "original"
+      ],
+      "device": {
+        "clean": {
+          "seconds": 3.542787,
+          "installed_sha256": "c85a63179f179da77e14e4f2b70749940d6b29a122a3796c2ea4fa04b74c1357",
+          "compiled_objects": 32
+        },
+        "edit": {
+          "seconds": 0.183878,
+          "rebuilt": [
+            "build/s10_onboard/core/gains.o"
+          ],
+          "installed_sha256": "147e304bdc3b62814f0936953d262e6a3d07cd6a801ad01b164971beccf6f5db"
+        },
+        "restore": {
+          "seconds": 0.191453,
+          "rebuilt": [
+            "build/s10_onboard/core/gains.o"
+          ],
+          "installed_sha256": "c85a63179f179da77e14e4f2b70749940d6b29a122a3796c2ea4fa04b74c1357"
+        }
+      },
+      "original": {
+        "clean": {
+          "seconds": 20.099107,
+          "installed_sha256": "555cbf9666bb26e9dbf946e26fe14059cfa0e40499c87ffc24a08049cfa01a0f",
+          "compiled_objects": 219
+        },
+        "edit": {
+          "seconds": 12.483682,
+          "rebuilt": [
+            "build/s10_sdk_deploy/CMakeFiles/rl_deploy.dir/main.cpp.o"
+          ],
+          "installed_sha256": "af93e2109fc8b2105587d3625db8865e7a13ae6370afc446db2af7d2e124e32c"
+        },
+        "restore": {
+          "seconds": 12.328843,
+          "rebuilt": [
+            "build/s10_sdk_deploy/CMakeFiles/rl_deploy.dir/main.cpp.o"
+          ],
+          "installed_sha256": "555cbf9666bb26e9dbf946e26fe14059cfa0e40499c87ffc24a08049cfa01a0f"
+        }
+      },
+      "clean_ratio": 0.1762659,
+      "edit_ratio": 0.0147295
+    },
+    {
+      "order": [
+        "original",
+        "device"
+      ],
+      "original": {
+        "clean": {
+          "seconds": 19.845126,
+          "installed_sha256": "29acedb5ee18fbec7f6bab1b58bfece633fc59f3e45fbc87c0c79f13a3dbc8e4",
+          "compiled_objects": 219
+        },
+        "edit": {
+          "seconds": 12.368338,
+          "rebuilt": [
+            "build/s10_sdk_deploy/CMakeFiles/rl_deploy.dir/main.cpp.o"
+          ],
+          "installed_sha256": "970e78bb68648748fb7d4625087bf9ac57b596db9371170be492e08842e791ae"
+        },
+        "restore": {
+          "seconds": 12.559437,
+          "rebuilt": [
+            "build/s10_sdk_deploy/CMakeFiles/rl_deploy.dir/main.cpp.o"
+          ],
+          "installed_sha256": "29acedb5ee18fbec7f6bab1b58bfece633fc59f3e45fbc87c0c79f13a3dbc8e4"
+        }
+      },
+      "device": {
+        "clean": {
+          "seconds": 3.574126,
+          "installed_sha256": "b9897f8223242b188aadec7c701e64717ea9d7b6a3b757eb3eee07b126106c9a",
+          "compiled_objects": 32
+        },
+        "edit": {
+          "seconds": 0.178878,
+          "rebuilt": [
+            "build/s10_onboard/core/gains.o"
+          ],
+          "installed_sha256": "81cde5b92052755d78b5e8562eed02eef5847b79d1466b7f9485765d6465eceb"
+        },
+        "restore": {
+          "seconds": 0.17718,
+          "rebuilt": [
+            "build/s10_onboard/core/gains.o"
+          ],
+          "installed_sha256": "b9897f8223242b188aadec7c701e64717ea9d7b6a3b757eb3eee07b126106c9a"
+        }
+      },
+      "clean_ratio": 0.1801009,
+      "edit_ratio": 0.0144626
+    },
+    {
+      "order": [
+        "device",
+        "original"
+      ],
+      "device": {
+        "clean": {
+          "seconds": 3.430514,
+          "installed_sha256": "4d1d005a2e67c1059f7dc0b35b3d97597d5111d95deadbf97c979ed7bd33e12d",
+          "compiled_objects": 32
+        },
+        "edit": {
+          "seconds": 0.17659,
+          "rebuilt": [
+            "build/s10_onboard/core/gains.o"
+          ],
+          "installed_sha256": "7b74957994ef982fb0bb7bfbf1565338a75a2d2f90fc159fa44d511045b21766"
+        },
+        "restore": {
+          "seconds": 0.176562,
+          "rebuilt": [
+            "build/s10_onboard/core/gains.o"
+          ],
+          "installed_sha256": "4d1d005a2e67c1059f7dc0b35b3d97597d5111d95deadbf97c979ed7bd33e12d"
+        }
+      },
+      "original": {
+        "clean": {
+          "seconds": 20.104749,
+          "installed_sha256": "4c62f7accd51d90cb3216b9471aa30eecad37f74e981892de3f26d55e70629c6",
+          "compiled_objects": 219
+        },
+        "edit": {
+          "seconds": 12.652757,
+          "rebuilt": [
+            "build/s10_sdk_deploy/CMakeFiles/rl_deploy.dir/main.cpp.o"
+          ],
+          "installed_sha256": "d3f4d794af798949db532cec5f063580ddd3a468414e6e279493a77e8d0597ef"
+        },
+        "restore": {
+          "seconds": 12.627899,
+          "rebuilt": [
+            "build/s10_sdk_deploy/CMakeFiles/rl_deploy.dir/main.cpp.o"
+          ],
+          "installed_sha256": "4c62f7accd51d90cb3216b9471aa30eecad37f74e981892de3f26d55e70629c6"
+        }
+      },
+      "clean_ratio": 0.170632,
+      "edit_ratio": 0.0139566
+    },
+    {
+      "order": [
+        "original",
+        "device"
+      ],
+      "original": {
+        "clean": {
+          "seconds": 20.39203,
+          "installed_sha256": "79ceb11b568c1b3945a094879aa3ec1bc39ef9be46d4c8ece3f7d311704a3221",
+          "compiled_objects": 219
+        },
+        "edit": {
+          "seconds": 12.414876,
+          "rebuilt": [
+            "build/s10_sdk_deploy/CMakeFiles/rl_deploy.dir/main.cpp.o"
+          ],
+          "installed_sha256": "ec3b0d8a82608c4cd41746df8e957af464187d324f50315c497be700f9a4380f"
+        },
+        "restore": {
+          "seconds": 12.465663,
+          "rebuilt": [
+            "build/s10_sdk_deploy/CMakeFiles/rl_deploy.dir/main.cpp.o"
+          ],
+          "installed_sha256": "79ceb11b568c1b3945a094879aa3ec1bc39ef9be46d4c8ece3f7d311704a3221"
+        }
+      },
+      "device": {
+        "clean": {
+          "seconds": 3.607553,
+          "installed_sha256": "0e932237d3245e15b87bd25df9fee73bb0e409cb43a8d0a475febbb6f8480855",
+          "compiled_objects": 32
+        },
+        "edit": {
+          "seconds": 0.177855,
+          "rebuilt": [
+            "build/s10_onboard/core/gains.o"
+          ],
+          "installed_sha256": "640147f98c0a60a8e5d26410a89e0821794fb038df00c0e486f49cdaaf0d4e47"
+        },
+        "restore": {
+          "seconds": 0.178017,
+          "rebuilt": [
+            "build/s10_onboard/core/gains.o"
+          ],
+          "installed_sha256": "0e932237d3245e15b87bd25df9fee73bb0e409cb43a8d0a475febbb6f8480855"
+        }
+      },
+      "clean_ratio": 0.1769099,
+      "edit_ratio": 0.014326
+    }
+  ],
+  "aarch64-linux-gnu-g++": "aarch64-linux-gnu-g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cmake": "cmake version 3.28.3",
+  "make": "GNU Make 4.3",
+  "previous_revision_before_build_scheduling": [
+    {
+      "series": "arm-five",
+      "measurements": [
+        {
+          "original_clean": 20.359314,
+          "original_edit": 12.467908,
+          "device_clean": 3.615614,
+          "device_edit": 0.179558,
+          "clean_ratio": 0.1775902,
+          "edit_ratio": 0.0144016,
+          "order": [
+            "original",
+            "device"
+          ]
+        },
+        {
+          "original_clean": 20.34067,
+          "original_edit": 12.424064,
+          "device_clean": 3.805426,
+          "device_edit": 0.17831,
+          "clean_ratio": 0.1870846,
+          "edit_ratio": 0.014352,
+          "order": [
+            "device",
+            "original"
+          ]
+        },
+        {
+          "original_clean": 20.532418,
+          "original_edit": 12.509574,
+          "device_clean": 3.547711,
+          "device_edit": 0.180077,
+          "clean_ratio": 0.1727858,
+          "edit_ratio": 0.0143951,
+          "order": [
+            "original",
+            "device"
+          ]
+        },
+        {
+          "original_clean": 20.775334,
+          "original_edit": 12.360163,
+          "device_clean": 3.499635,
+          "device_edit": 0.179904,
+          "clean_ratio": 0.1684514,
+          "edit_ratio": 0.0145551,
+          "order": [
+            "device",
+            "original"
+          ]
+        },
+        {
+          "original_clean": 20.785646,
+          "original_edit": 12.050434,
+          "device_clean": 3.585059,
+          "device_edit": 0.180435,
+          "clean_ratio": 0.1724776,
+          "edit_ratio": 0.0149733,
+          "order": [
+            "original",
+            "device"
+          ]
+        }
+      ]
+    },
+    {
+      "series": "final-three",
+      "measurements": [
+        {
+          "original_clean": 20.341947,
+          "original_edit": 11.912255,
+          "device_clean": 3.724271,
+          "device_edit": 0.189976,
+          "clean_ratio": 0.1830833,
+          "edit_ratio": 0.0159479,
+          "order": [
+            "original",
+            "device"
+          ]
+        },
+        {
+          "original_clean": 20.207585,
+          "original_edit": 12.096786,
+          "device_clean": 3.593935,
+          "device_edit": 0.176571,
+          "clean_ratio": 0.1778508,
+          "edit_ratio": 0.0145965,
+          "order": [
+            "device",
+            "original"
+          ]
+        },
+        {
+          "original_clean": 20.395961,
+          "original_edit": 12.220545,
+          "device_clean": 4.094219,
+          "device_edit": 0.177326,
+          "clean_ratio": 0.2007368,
+          "edit_ratio": 0.0145105,
+          "order": [
+            "original",
+            "device"
+          ]
+        }
+      ]
+    }
+  ]
+}

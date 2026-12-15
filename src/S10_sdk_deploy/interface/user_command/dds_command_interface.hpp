@@ -12,9 +12,7 @@
 #pragma once
 
 #include "user_command_interface.h"
-#include "drdds/msg/steer.hpp"
-#include "std_msgs/msg/string.hpp"
-#include "rclcpp/rclcpp.hpp"
+#include "ros_topics.h"
 
 #include <chrono>
 #include <cstring>
@@ -28,16 +26,15 @@ using namespace types;
 
 class DdsCommandInterface : public UserCommandInterface {
 private:
-    rclcpp::Node::SharedPtr node_;
-    rclcpp::Subscription<drdds::msg::Steer>::SharedPtr steer_sub_;
-    rclcpp::Subscription<std_msgs::msg::String>::SharedPtr key_sub_;
+    s10::NodePtr node_;
+    s10::Listener steer_sub_, key_sub_;
 
     std::mutex cmd_mutex_;
 
     // 按键名 → KeyCode 映射（与 gamepad_interface.hpp 保持一致，兼容 G20/G12）
     static std::unordered_map<std::string, KeyCode> keyMap;
 
-    void SteerCallback(const drdds::msg::Steer::SharedPtr msg) {
+    void SteerCallback(const s10::Steer *msg) {
         std::lock_guard<std::mutex> lock(cmd_mutex_);
         // 轴指令映射：参考 basic_server cmdHandle_Steer
         //   x → 前后(forward), y → 左右(side), yaw → 偏航(turnning)
@@ -56,9 +53,9 @@ private:
         }
     }
 
-    void KeyCallback(const std_msgs::msg::String::SharedPtr msg) {
+    void KeyCallback(const s10::Key *msg) {
         std::lock_guard<std::mutex> lock(cmd_mutex_);
-        const std::string& keyStr = msg->data;
+        const std::string& keyStr = s10::key_text(*msg);
         std::cout << "[DDS] Key: " << keyStr << std::endl;
 
         if (keyMap.count(keyStr)) {
@@ -107,7 +104,7 @@ public:
      * @brief 设置 ROS 2 节点（需在 Start 前调用）
      * @param node  共享的 rclcpp 节点指针
      */
-    void SetNode(rclcpp::Node::SharedPtr node) {
+    void SetNode(s10::NodePtr node) {
         node_ = node;
     }
 
@@ -118,14 +115,10 @@ public:
         }
 
         // 订阅 /STEER 话题（轴指令），参考 basic_server 发出端
-        steer_sub_ = node_->create_subscription<drdds::msg::Steer>(
-            "/STEER", 10,
-            std::bind(&DdsCommandInterface::SteerCallback, this, std::placeholders::_1));
+        steer_sub_ = s10::listen(node_, "/STEER", this, &DdsCommandInterface::SteerCallback);
 
         // 订阅 /GAMEPAD_KEY 话题（按键），参考 basic_server 发出端
-        key_sub_ = node_->create_subscription<std_msgs::msg::String>(
-            "/GAMEPAD_KEY", 10,
-            std::bind(&DdsCommandInterface::KeyCallback, this, std::placeholders::_1));
+        key_sub_ = s10::listen(node_, "/GAMEPAD_KEY", this, &DdsCommandInterface::KeyCallback);
 
         std::cout << "\n╔════════════════════════════════════════════════╗\n"
                   << "║              DDS COMMAND INTERFACE              ║\n"

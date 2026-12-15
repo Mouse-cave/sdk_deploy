@@ -59,7 +59,13 @@ set(CMAKE_INSTALL_RPATH
 
 file(GLOB_RECURSE STATE_MACHINE_SRC "state_machine/*.c*")
 
-add_executable(rl_deploy main.cpp ${STATE_MACHINE_SRC})
+add_executable(rl_deploy
+  interface/robot/ros_runtime.cpp
+  interface/robot/input.cpp
+  main.cpp
+  run_policy/s10_policy.cpp
+  run_policy/s10_gains.cpp
+  ${STATE_MACHINE_SRC})
 
 add_library(onnxruntime SHARED IMPORTED)
 set_target_properties(onnxruntime PROPERTIES IMPORTED_LOCATION "${THIRD_PARTY}/onnxruntime//${BUILD_PLATFORM}/lib/libonnxruntime.so")

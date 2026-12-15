@@ -18,7 +18,7 @@
 #include <unordered_map>
 #include <vector>
 
-#include "common_types.h"
+#include "input_types.h"
 
 class MultiPktFrame {
 public:

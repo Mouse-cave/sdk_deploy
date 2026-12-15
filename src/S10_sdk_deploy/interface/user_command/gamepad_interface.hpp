@@ -28,7 +28,7 @@
 #include <unordered_map>
 #include <vector>
 
-#include "common_types.h"
+#include "input_types.h"
 #include "custom_types.h"
 #include "heartbeat.hpp"
 #include "json.hpp"

@@ -1,0 +1,255 @@
+Pair 5. Omitting 942 repetitive CMake Up-to-date lines. Trailing whitespace trimmed.
+
+## original edit.diff
+
+--- s10_policy_runner.hpp
++++ s10_policy_runner.hpp
+@@ -112,8 +112,8 @@
+
+         // 加载模型
+         session_ = Ort::Session(env_, policy_path_.c_str(), session_options_);
+-        kp_ = Vec4f(80, 80, 80, 0.).replicate(4, 1);
+-        kd_ = Vec4f(2, 2, 2, 0.8).replicate(4, 1);
++        kp_ = Vec4f(81, 80, 80, 0.).replicate(4, 1);
++        kd_ = Vec4f(2.1, 2, 2, 0.8).replicate(4, 1);
+
+         robot2policy_idx = generate_permutation(robot_order, policy_order);
+         policy2robot_idx = generate_permutation(policy_order, robot_order);
+
+## original edit.log
+
+$ colcon build --packages-up-to s10_sdk_deploy --cmake-args -DBUILD_PLATFORM=arm
+Starting >>> drdds
+Finished <<< drdds [0.16s]
+Starting >>> s10_sdk_deploy
+--- stderr: s10_sdk_deploy
+In file included from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/interface/robot/hardware/s10_interface.hpp:4,
+                 from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/quadruped_wheel/qw_state_machine.hpp:21,
+                 from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/main.cpp:1:
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/interface/robot/hardware/dds_interface.hpp: In member function ‘virtual types::Vec3f DdsInterface::GetImuRpy()’:
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/interface/robot/hardware/dds_interface.hpp:173:31: note: parameter passing for argument of type ‘Eigen::Matrix<float, 3, 1>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+  173 |     virtual Vec3f GetImuRpy() {
+      |                               ^
+In file included from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/Core:323,
+                 from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/Dense:1,
+                 from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/include/types/common_types.h:4,
+                 from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/state_base.h:13,
+                 from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/quadruped_wheel/qw_state_machine.hpp:13:
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/DenseBase.h: In instantiation of ‘Eigen::DenseBase<Derived>::EvalReturnType Eigen::DenseBase<Derived>::eval() const [with Derived = Eigen::Transpose<Eigen::Matrix<float, 3, 1> >; EvalReturnType = const Eigen::Matrix<float, 1, 3>]’:
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/IO.h:223:42:   required from ‘std::ostream& Eigen::operator<<(std::ostream&, const DenseBase<Derived>&) [with Derived = Transpose<Matrix<float, 3, 1> >; std::ostream = std::basic_ostream<char>]’
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/include/utils/safe_controller.hpp:248:55:   required from here
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/DenseBase.h:386:56: note: parameter passing for argument of type ‘Eigen::Matrix<float, 1, 3>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+  386 |   EIGEN_DEVICE_FUNC EIGEN_STRONG_INLINE EvalReturnType eval() const {
+      |                                                        ^~~~
+In file included from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/quadruped_wheel/qw_state_machine.hpp:18:
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/quadruped_wheel/rl_control_state.hpp: In member function ‘void qw::RLControlState::UpdateRobotObservation()’:
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/quadruped_wheel/rl_control_state.hpp:44:49: note: parameter passing for argument of type ‘Eigen::Matrix<float, 3, 1>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+   44 |             buffer.base_rpy = ri_ptr_->GetImuRpy();
+      |                               ~~~~~~~~~~~~~~~~~~^~
+In file included from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/Core:320:
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/IO.h: In function ‘std::ostream& Eigen::operator<<(std::ostream&, const DenseBase<Derived>&) [with Derived = Transpose<Matrix<float, 3, 1> >]’:
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/IO.h:223:42: note: parameter passing for argument of type ‘Eigen::Matrix<float, 1, 3>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+  223 |   return internal::print_matrix(s, m.eval(), EIGEN_DEFAULT_IO_FORMAT);
+      |                                    ~~~~~~^~
+In file included from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/state_machine_base.h:15,
+                 from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/quadruped_wheel/qw_state_machine.hpp:14:
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/include/utils/safe_controller.hpp: In member function ‘bool SafeController::IsImuDataNormal()’:
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/include/utils/safe_controller.hpp:91:40: note: parameter passing for argument of type ‘Eigen::Matrix<float, 3, 1>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+   91 |         Vec3f rpy = ri_ptr_->GetImuRpy();
+      |                                        ^
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/IO.h: In function ‘std::ostream& Eigen::operator<<(std::ostream&, const DenseBase<Derived>&) [with Derived = Transpose<Matrix<float, 3, 1> >]’:
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/IO.h:223:42: note: parameter passing for argument of type ‘Eigen::Matrix<float, 1, 3>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+  223 |   return internal::print_matrix(s, m.eval(), EIGEN_DEFAULT_IO_FORMAT);
+      |                                    ~~~~~~^~
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/interface/robot/hardware/dds_interface.hpp: In member function ‘virtual types::Vec3f DdsInterface::GetImuRpy()’:
+/tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/interface/robot/hardware/dds_interface.hpp:173:19: note: parameter passing for argument of type ‘Eigen::Matrix<float, 3, 1>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+  173 |     virtual Vec3f GetImuRpy() {
+      |                   ^~~~~~~~~
+---
+Finished <<< s10_sdk_deploy [12.1s]
+
+Summary: 2 packages finished [12.3s]
+  1 package had stderr output: s10_sdk_deploy
+
+## original edit-drdds.log
+
+[0.003s] Invoking command in '/tmp/s10-iq_o0fxu/original/build/drdds': CMAKE_PREFIX_PATH=/opt/ros/jazzy /usr/bin/cmake --build /tmp/s10-iq_o0fxu/original/build/drdds
+[0.025s] [  1%] Built target drdds__rosidl_generator_type_description
+[0.025s] [  1%] Built target drdds__rs
+[0.031s] [  1%] Built target ament_cmake_python_copy_drdds
+[0.034s] [  1%] Built target drdds__cpp
+[0.044s] [ 29%] Built target drdds__rosidl_generator_c
+[0.059s] [ 39%] Built target drdds__rosidl_typesupport_c
+[0.061s] [ 49%] Built target drdds__rosidl_typesupport_introspection_c
+[0.062s] [ 59%] Built target drdds__rosidl_typesupport_fastrtps_c
+[0.082s] [ 78%] Built target drdds__rosidl_typesupport_introspection_cpp
+[0.082s] [ 78%] Built target drdds__rosidl_typesupport_cpp
+[0.084s] [ 88%] Built target drdds__rosidl_typesupport_fastrtps_cpp
+[0.089s] [ 88%] Built target drdds
+[0.092s] running egg_info
+[0.095s] writing drdds.egg-info/PKG-INFO
+[0.095s] writing dependency_links to drdds.egg-info/dependency_links.txt
+[0.096s] writing top-level names to drdds.egg-info/top_level.txt
+[0.096s] [ 88%] Built target drdds__py
+[0.103s] reading manifest file 'drdds.egg-info/SOURCES.txt'
+[0.104s] writing manifest file 'drdds.egg-info/SOURCES.txt'
+[0.111s] [ 97%] Built target drdds__rosidl_generator_py
+[0.113s] [ 97%] Built target ament_cmake_python_build_drdds_egg
+[0.118s] [ 98%] Built target drdds_s__rosidl_typesupport_fastrtps_c
+[0.119s] [ 99%] Built target drdds_s__rosidl_typesupport_introspection_c
+[0.119s] [100%] Built target drdds_s__rosidl_typesupport_c
+[0.123s] Invoked command in '/tmp/s10-iq_o0fxu/original/build/drdds' returned '0': CMAKE_PREFIX_PATH=/opt/ros/jazzy /usr/bin/cmake --build /tmp/s10-iq_o0fxu/original/build/drdds
+[0.126s] Invoking command in '/tmp/s10-iq_o0fxu/original/build/drdds': CMAKE_PREFIX_PATH=/opt/ros/jazzy /usr/bin/cmake --install /tmp/s10-iq_o0fxu/original/build/drdds
+[0.128s] -- Install configuration: ""
+[0.140s] -- Installing: /tmp/s10-iq_o0fxu/original/install/drdds/lib/python3.12/site-packages/drdds-1.2.0-py3.12.egg-info/SOURCES.txt
+[0.140s] -- Installing: /tmp/s10-iq_o0fxu/original/install/drdds/lib/python3.12/site-packages/drdds-1.2.0-py3.12.egg-info/PKG-INFO
+[0.140s] -- Installing: /tmp/s10-iq_o0fxu/original/install/drdds/lib/python3.12/site-packages/drdds-1.2.0-py3.12.egg-info/top_level.txt
+[0.140s] -- Installing: /tmp/s10-iq_o0fxu/original/install/drdds/lib/python3.12/site-packages/drdds-1.2.0-py3.12.egg-info/dependency_links.txt
+[0.148s] Listing '/tmp/s10-iq_o0fxu/original/install/drdds/lib/python3.12/site-packages/drdds'...
+[0.148s] Listing '/tmp/s10-iq_o0fxu/original/install/drdds/lib/python3.12/site-packages/drdds/msg'...
+[0.148s] Listing '/tmp/s10-iq_o0fxu/original/install/drdds/lib/python3.12/site-packages/drdds/srv'...
+[0.154s] -- Installing: /tmp/s10-iq_o0fxu/original/install/drdds/share/drdds/package.dsv
+[0.155s] Invoked command in '/tmp/s10-iq_o0fxu/original/build/drdds' returned '0': CMAKE_PREFIX_PATH=/opt/ros/jazzy /usr/bin/cmake --install /tmp/s10-iq_o0fxu/original/build/drdds
+
+## original edit-s10_sdk_deploy.log
+
+[0.003s] Invoking command in '/tmp/s10-iq_o0fxu/original/build/s10_sdk_deploy': AMENT_PREFIX_PATH=/tmp/s10-iq_o0fxu/original/install/drdds:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/tmp/s10-iq_o0fxu/original/install/drdds:/opt/ros/jazzy LD_LIBRARY_PATH=/tmp/s10-iq_o0fxu/original/install/drdds/lib:${LD_LIBRARY_PATH} PYTHONPATH=/tmp/s10-iq_o0fxu/original/install/drdds/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /tmp/s10-iq_o0fxu/original/build/s10_sdk_deploy
+[0.023s] [ 62%] Built target interface
+[0.036s] [ 75%] Building CXX object CMakeFiles/rl_deploy.dir/main.cpp.o
+[1.547s] In file included from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/interface/robot/hardware/s10_interface.hpp:4,
+[1.547s]                  from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/quadruped_wheel/qw_state_machine.hpp:21,
+[1.547s]                  from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/main.cpp:1:
+[1.547s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/interface/robot/hardware/dds_interface.hpp: In member function ‘virtual types::Vec3f DdsInterface::GetImuRpy()’:
+[1.547s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/interface/robot/hardware/dds_interface.hpp:173:31: note: parameter passing for argument of type ‘Eigen::Matrix<float, 3, 1>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+[1.547s]   173 |     virtual Vec3f GetImuRpy() {
+[1.547s]       |                               ^
+[1.772s] In file included from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/Core:323,
+[1.772s]                  from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/Dense:1,
+[1.772s]                  from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/include/types/common_types.h:4,
+[1.772s]                  from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/state_base.h:13,
+[1.772s]                  from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/quadruped_wheel/qw_state_machine.hpp:13:
+[1.772s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/DenseBase.h: In instantiation of ‘Eigen::DenseBase<Derived>::EvalReturnType Eigen::DenseBase<Derived>::eval() const [with Derived = Eigen::Transpose<Eigen::Matrix<float, 3, 1> >; EvalReturnType = const Eigen::Matrix<float, 1, 3>]’:
+[1.772s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/IO.h:223:42:   required from ‘std::ostream& Eigen::operator<<(std::ostream&, const DenseBase<Derived>&) [with Derived = Transpose<Matrix<float, 3, 1> >; std::ostream = std::basic_ostream<char>]’
+[1.772s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/include/utils/safe_controller.hpp:248:55:   required from here
+[1.772s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/DenseBase.h:386:56: note: parameter passing for argument of type ‘Eigen::Matrix<float, 1, 3>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+[1.772s]   386 |   EIGEN_DEVICE_FUNC EIGEN_STRONG_INLINE EvalReturnType eval() const {
+[1.772s]       |                                                        ^~~~
+[3.598s] In file included from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/quadruped_wheel/qw_state_machine.hpp:18:
+[3.598s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/quadruped_wheel/rl_control_state.hpp: In member function ‘void qw::RLControlState::UpdateRobotObservation()’:
+[3.598s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/quadruped_wheel/rl_control_state.hpp:44:49: note: parameter passing for argument of type ‘Eigen::Matrix<float, 3, 1>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+[3.598s]    44 |             buffer.base_rpy = ri_ptr_->GetImuRpy();
+[3.598s]       |                               ~~~~~~~~~~~~~~~~~~^~
+[3.603s] In file included from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/Core:320:
+[3.603s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/IO.h: In function ‘std::ostream& Eigen::operator<<(std::ostream&, const DenseBase<Derived>&) [with Derived = Transpose<Matrix<float, 3, 1> >]’:
+[3.603s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/IO.h:223:42: note: parameter passing for argument of type ‘Eigen::Matrix<float, 1, 3>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+[3.603s]   223 |   return internal::print_matrix(s, m.eval(), EIGEN_DEFAULT_IO_FORMAT);
+[3.603s]       |                                    ~~~~~~^~
+[3.687s] In file included from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/state_machine_base.h:15,
+[3.687s]                  from /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/state_machine/quadruped_wheel/qw_state_machine.hpp:14:
+[3.687s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/include/utils/safe_controller.hpp: In member function ‘bool SafeController::IsImuDataNormal()’:
+[3.687s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/include/utils/safe_controller.hpp:91:40: note: parameter passing for argument of type ‘Eigen::Matrix<float, 3, 1>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+[3.687s]    91 |         Vec3f rpy = ri_ptr_->GetImuRpy();
+[3.687s]       |                                        ^
+[4.873s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/IO.h: In function ‘std::ostream& Eigen::operator<<(std::ostream&, const DenseBase<Derived>&) [with Derived = Transpose<Matrix<float, 3, 1> >]’:
+[4.873s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/third_party/eigen/Eigen/src/Core/IO.h:223:42: note: parameter passing for argument of type ‘Eigen::Matrix<float, 1, 3>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+[4.873s]   223 |   return internal::print_matrix(s, m.eval(), EIGEN_DEFAULT_IO_FORMAT);
+[4.873s]       |                                    ~~~~~~^~
+[5.895s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/interface/robot/hardware/dds_interface.hpp: In member function ‘virtual types::Vec3f DdsInterface::GetImuRpy()’:
+[5.895s] /tmp/s10-iq_o0fxu/original/src/S10_sdk_deploy/interface/robot/hardware/dds_interface.hpp:173:19: note: parameter passing for argument of type ‘Eigen::Matrix<float, 3, 1>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+[5.895s]   173 |     virtual Vec3f GetImuRpy() {
+[5.895s]       |                   ^~~~~~~~~
+[11.993s] [ 87%] Linking CXX executable rl_deploy
+[12.124s] [100%] Built target rl_deploy
+[12.127s] Invoked command in '/tmp/s10-iq_o0fxu/original/build/s10_sdk_deploy' returned '0': AMENT_PREFIX_PATH=/tmp/s10-iq_o0fxu/original/install/drdds:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/tmp/s10-iq_o0fxu/original/install/drdds:/opt/ros/jazzy LD_LIBRARY_PATH=/tmp/s10-iq_o0fxu/original/install/drdds/lib:${LD_LIBRARY_PATH} PYTHONPATH=/tmp/s10-iq_o0fxu/original/install/drdds/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /tmp/s10-iq_o0fxu/original/build/s10_sdk_deploy
+[12.128s] Invoking command in '/tmp/s10-iq_o0fxu/original/build/s10_sdk_deploy': AMENT_PREFIX_PATH=/tmp/s10-iq_o0fxu/original/install/drdds:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/tmp/s10-iq_o0fxu/original/install/drdds:/opt/ros/jazzy LD_LIBRARY_PATH=/tmp/s10-iq_o0fxu/original/install/drdds/lib:${LD_LIBRARY_PATH} PYTHONPATH=/tmp/s10-iq_o0fxu/original/install/drdds/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /tmp/s10-iq_o0fxu/original/build/s10_sdk_deploy
+[12.131s] -- Install configuration: "Release"
+[12.131s] -- Installing: /tmp/s10-iq_o0fxu/original/install/s10_sdk_deploy/lib/s10_sdk_deploy/rl_deploy
+[12.133s] -- Installing: /tmp/s10-iq_o0fxu/original/install/s10_sdk_deploy/share/s10_sdk_deploy/package.dsv
+[12.134s] Invoked command in '/tmp/s10-iq_o0fxu/original/build/s10_sdk_deploy' returned '0': AMENT_PREFIX_PATH=/tmp/s10-iq_o0fxu/original/install/drdds:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/tmp/s10-iq_o0fxu/original/install/drdds:/opt/ros/jazzy LD_LIBRARY_PATH=/tmp/s10-iq_o0fxu/original/install/drdds/lib:${LD_LIBRARY_PATH} PYTHONPATH=/tmp/s10-iq_o0fxu/original/install/drdds/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /tmp/s10-iq_o0fxu/original/build/s10_sdk_deploy
+
+## device edit.diff
+
+--- s10_gains.cpp
++++ s10_gains.cpp
+@@ -2,7 +2,7 @@
+
+ namespace s10 {
+ const PolicyGains gains = {
+-    {80.f, 80.f, 80.f, 0.f},  // kp
+-    {2.f, 2.f, 2.f, 0.8f},    // kd
++    {81.f, 80.f, 80.f, 0.f},  // kp
++    {2.1f, 2.f, 2.f, 0.8f},    // kd
+ };
+ }  // namespace s10
+
+## device edit.log
+
+$ make -j4 -f src/S10_sdk_deploy/onboard/Makefile
+make -C /tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware transport
+make[1]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[2]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+aarch64-linux-gnu-g++ -O3 -DNDEBUG -std=gnu++17 -w -fPIC -DS10_ONBOARD_RCL -MD -MP -I/tmp/s10-iq_o0fxu/device/src/S10_sdk_deploy/include/types -I/tmp/s10-iq_o0fxu/device/src/S10_sdk_deploy/include/utils -I/tmp/s10-iq_o0fxu/device/src/S10_sdk_deploy/interface/robot -I/tmp/s10-iq_o0fxu/device/src/S10_sdk_deploy/interface/user_command -I/tmp/s10-iq_o0fxu/device/src/S10_sdk_deploy/interface/network -I/tmp/s10-iq_o0fxu/device/src/S10_sdk_deploy/state_machine -I/tmp/s10-iq_o0fxu/device/src/S10_sdk_deploy/run_policy -I/tmp/s10-iq_o0fxu/device/src/S10_sdk_deploy/third_party/eigen -I/tmp/s10-iq_o0fxu/device/src/S10_sdk_deploy/third_party/gamepad/include -I/tmp/s10-iq_o0fxu/device/src/S10_sdk_deploy/third_party/onnxruntime/arm/include -c /tmp/s10-iq_o0fxu/device/src/S10_sdk_deploy/run_policy/s10_gains.cpp -o /tmp/s10-iq_o0fxu/device/build/s10_onboard/core/gains.o
+make[3]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+[  2%] Built target drdds__rosidl_generator_type_description
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+[  5%] Built target drdds_c_headers
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+[ 10%] Built target interface
+[ 15%] Built target transport_core
+[ 76%] Built target drdds__rosidl_generator_c
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+[ 84%] Built target drdds__rosidl_typesupport_c
+[ 92%] Built target drdds__rosidl_typesupport_introspection_c
+[100%] Built target drdds__rosidl_typesupport_fastrtps_c
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+[100%] Built target transport
+make[3]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[2]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[1]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make -C /tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware rl_deploy
+make[1]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[2]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[3]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+[  2%] Built target drdds__rosidl_generator_type_description
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+[  5%] Built target drdds_c_headers
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+[ 11%] Built target interface
+[ 17%] Built target transport_core
+[ 88%] Built target drdds__rosidl_generator_c
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+[ 97%] Built target drdds__rosidl_typesupport_c
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[4]: Entering directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+[100%] Linking CXX executable rl_deploy
+make[4]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+[100%] Built target rl_deploy
+make[3]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[2]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+make[1]: Leaving directory '/tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware'
+cmake --install /tmp/s10-iq_o0fxu/device/build/s10_onboard/middleware
+-- Install configuration: "Release"

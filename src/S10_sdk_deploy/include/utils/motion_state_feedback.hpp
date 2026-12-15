@@ -9,7 +9,9 @@
  * 
  */
 #pragma once
-#include "common_types.h"
+#include <cstdint>
+#include <cstring>
+#include <iostream>
 
 class MotionStateFeedback
 {
@@ -19,9 +21,9 @@ private:
     uint8_t last_state_;
     uint8_t last_gait_;
 
-    Vec3f current_vel_;
-    Vec3f cmd_vel_;
-    Vec3f max_vel_;
+    float current_vel_[3];
+    float cmd_vel_[3];
+    float max_vel_[3];
 
     union{
         struct{
