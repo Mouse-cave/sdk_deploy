@@ -18,6 +18,9 @@
 #include <utility>
 #include <onnxruntime_cxx_api.h>
 #include <onnxruntime_c_api.h>
+#ifdef S10_LEVEL_WALK
+#include "../precision/s10_level_walk.hpp"
+#endif
 
 class S10PolicyRunner : public PolicyRunnerBase {
 private:
@@ -46,6 +49,9 @@ private:
           tmp_action_eigen;
 
     RobotAction robot_action;
+#ifdef S10_LEVEL_WALK
+    s10_precision::LevelWalk level_walk_;
+#endif
     std::vector<std::string> robot_order = {
         "fl_hipx_joint", "fl_hipy_joint", "fl_knee_joint", "fl_wheel_joint",
         "fr_hipx_joint", "fr_hipy_joint", "fr_knee_joint", "fr_wheel_joint",
@@ -165,6 +171,9 @@ public:
     void DisplayPolicyInfo(){}
 
     void OnEnter() {
+#ifdef S10_LEVEL_WALK
+        level_walk_.reset();
+#endif
         run_cnt_ = 0;
         cmd_vel_input_.setZero();
         last_action_eigen.setZero(action_dim);
@@ -249,6 +258,39 @@ public:
         
         ++run_cnt_;
         ++time_step;
+#ifdef S10_LEVEL_WALK
+        if (uc.safe_control_mode != 0) {
+            level_walk_.reset();
+        } else if (run_cnt_ > 150) {
+            s10_precision::State state{};
+            s10_precision::Targets targets{};
+            for (int i = 0; i < 3; ++i) {
+                state.rpy[i] = ro.base_rpy(i);
+                state.gyro[i] = ro.base_omega(i);
+            }
+            for (int i = 0; i < motor_num; ++i) {
+                state.q[i] = ro.joint_pos(i);
+                state.dq[i] = ro.joint_vel(i);
+                targets.position[i] = robot_action.goal_joint_pos(i);
+                targets.velocity[i] = robot_action.goal_joint_vel(i);
+            }
+#if S10_LEVEL_WALK == 1
+            const s10_precision::Triple input{
+                uc.forward_vel_scale, uc.side_vel_scale, uc.turnning_vel_scale};
+#else
+            const s10_precision::Triple input{command(0), command(1), command(2)};
+#endif
+            if (level_walk_.tick(state, input, targets)) {
+                // Keep the stock action buffers and the ONNX observation history intact.
+                RobotAction output = robot_action;
+                for (int i = 0; i < motor_num; ++i) {
+                    output.goal_joint_pos(i) = static_cast<float>(targets.position[i]);
+                    output.goal_joint_vel(i) = static_cast<float>(targets.velocity[i]);
+                }
+                return output;
+            }
+        }
+#endif
         return robot_action;
     }
 

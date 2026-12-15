@@ -1,0 +1,11 @@
+{
+  "reference": "PRISTINE",
+  "interface": "S10PolicyRunner",
+  "mujoCo": "3.4.0",
+  "numpy": "1.26.4",
+  "python_onnxruntime": "1.23.2",
+  "header_sha256": "bf01af7bf59db8f820ec6308f7ee1a0610064943227682e28d8f39ca81d646e9",
+  "physics_ms": 1,
+  "control_ms": 20,
+  "warmup_seconds": 4.5
+}

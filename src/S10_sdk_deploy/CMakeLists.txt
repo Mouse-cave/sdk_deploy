@@ -61,6 +61,17 @@ file(GLOB_RECURSE STATE_MACHINE_SRC "state_machine/*.c*")
 
 add_executable(rl_deploy main.cpp ${STATE_MACHINE_SRC})
 
+# Opt-in simulation experiment. OFF preserves the original runner.
+set(S10_LEVEL_WALK "OFF" CACHE STRING "S10 low-speed experiment: OFF, SI or POLICY")
+set_property(CACHE S10_LEVEL_WALK PROPERTY STRINGS OFF SI POLICY)
+if(S10_LEVEL_WALK STREQUAL "SI")
+  target_compile_definitions(rl_deploy PRIVATE S10_LEVEL_WALK=1)
+elseif(S10_LEVEL_WALK STREQUAL "POLICY")
+  target_compile_definitions(rl_deploy PRIVATE S10_LEVEL_WALK=2)
+elseif(NOT S10_LEVEL_WALK STREQUAL "OFF")
+  message(FATAL_ERROR "S10_LEVEL_WALK must be OFF, SI or POLICY")
+endif()
+
 add_library(onnxruntime SHARED IMPORTED)
 set_target_properties(onnxruntime PROPERTIES IMPORTED_LOCATION "${THIRD_PARTY}/onnxruntime//${BUILD_PLATFORM}/lib/libonnxruntime.so")
 

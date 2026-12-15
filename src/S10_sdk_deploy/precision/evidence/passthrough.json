@@ -1,0 +1,16 @@
+{
+  "SI": {
+    "warmup_differences": 0,
+    "enabled_differences": 80,
+    "flagged_differences": 0,
+    "idle_differences": 0,
+    "gains_identical": true
+  },
+  "POLICY": {
+    "warmup_differences": 0,
+    "enabled_differences": 80,
+    "flagged_differences": 0,
+    "idle_differences": 0,
+    "gains_identical": true
+  }
+}

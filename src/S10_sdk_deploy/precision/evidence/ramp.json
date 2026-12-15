@@ -1,0 +1,70 @@
+[
+  {
+    "mode": "SI",
+    "input_x": 0.7,
+    "seconds": 14.280000000000001,
+    "identical": true,
+    "end": [
+      0.2699900103709789,
+      11.378883750423153,
+      0.8865287487993032
+    ],
+    "max_z": 0.8865481379457925,
+    "baseline_control": "1e67557239d678f5dc670c8fc76ddecee9a55df49d455330d63486ec3ee15e02",
+    "new_control": "1e67557239d678f5dc670c8fc76ddecee9a55df49d455330d63486ec3ee15e02",
+    "baseline_qpos": "f3a331a7622203b429584b6e47f44471dc73817cdb5b06f2ae2d16e5e29df107",
+    "new_qpos": "f3a331a7622203b429584b6e47f44471dc73817cdb5b06f2ae2d16e5e29df107",
+    "cleared_marker": true
+  },
+  {
+    "mode": "SI",
+    "input_x": 1.0,
+    "seconds": 10.0,
+    "identical": true,
+    "end": [
+      0.49499821649278936,
+      4.982202281144526,
+      0.87360232555048
+    ],
+    "max_z": 0.9014999724439036,
+    "baseline_control": "7ec740c86ed275c00d0e9ff5e1aac43d8ca947a2aa2bcb70b8f92ed935a3b2f6",
+    "new_control": "7ec740c86ed275c00d0e9ff5e1aac43d8ca947a2aa2bcb70b8f92ed935a3b2f6",
+    "baseline_qpos": "043b111639672c0194ebee6b715155e3e8ad7f507aaa7e3787caf519c4d15f09",
+    "new_qpos": "043b111639672c0194ebee6b715155e3e8ad7f507aaa7e3787caf519c4d15f09",
+    "cleared_marker": false
+  },
+  {
+    "mode": "POLICY",
+    "input_x": 0.7,
+    "seconds": 14.280000000000001,
+    "identical": true,
+    "end": [
+      0.08743387563149362,
+      6.799070972844651,
+      0.8878533093004902
+    ],
+    "max_z": 0.8880908341719801,
+    "baseline_control": "9712e6c4f8fd1ac902705f1317a05c6a3aeba33b83e27dc413200ad1c4bb8363",
+    "new_control": "9712e6c4f8fd1ac902705f1317a05c6a3aeba33b83e27dc413200ad1c4bb8363",
+    "baseline_qpos": "bd1f15412df28036f4960b06985ae84fdf55965ddea38d64a2e3147b3c037776",
+    "new_qpos": "bd1f15412df28036f4960b06985ae84fdf55965ddea38d64a2e3147b3c037776",
+    "cleared_marker": true
+  },
+  {
+    "mode": "POLICY",
+    "input_x": 1.0,
+    "seconds": 10.0,
+    "identical": true,
+    "end": [
+      0.05300974990307376,
+      6.7694188833346765,
+      0.8867055761914218
+    ],
+    "max_z": 0.8867302253288292,
+    "baseline_control": "1a96d3572d072d421e04102440f2a09d9bb115ba30b4704959fbacfb8548a2c4",
+    "new_control": "1a96d3572d072d421e04102440f2a09d9bb115ba30b4704959fbacfb8548a2c4",
+    "baseline_qpos": "01b1630e22d2ffefd8bd996e3ebc02594f44d0eee6e0656c08a98f5d182fa4b8",
+    "new_qpos": "01b1630e22d2ffefd8bd996e3ebc02594f44d0eee6e0656c08a98f5d182fa4b8",
+    "cleared_marker": true
+  }
+]
