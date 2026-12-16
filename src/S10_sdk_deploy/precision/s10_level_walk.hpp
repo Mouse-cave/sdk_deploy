@@ -23,17 +23,17 @@ struct Targets {
 
 class LevelWalk {
     static constexpr double dt = .020, pi = 3.141592653589793;
-    static constexpr double period = 1.24, swing = .30, start = .60;
+    static constexpr double period = 1.24, swing = .319, start = .60;
     static constexpr double wheel = .081, link = .18, front = .2277, hip = .0574;
     static constexpr double rim = .0779 + .045891 + .0185; // Outer edge of a cambered wheel
-    static constexpr double x0 = -.022, mid = .0288, width = .0964;
+    static constexpr double x0 = -.0254, mid = .030, width = .0954;
     static constexpr double weight = 18.987425 * 9.81;
     static double ease(double x) {
         const double s = std::clamp(x, 0., 1.);
         return s*s*s*(10. + s*(-15. + 6.*s));
     }
     // A small empirical left/right gain trim for the asymmetric chassis.
-    static double lateral_speed(double v) { return v >= 0. ? .96*v : v; }
+    static double lateral_speed(double v) { return v >= 0. ? .965*v : v; }
     static double wrap(double x) { return std::remainder(x, 2.*pi); }
     static double ramp(double now, double target, double max_change) {
         return now + std::clamp(target - now, -max_change, max_change);
@@ -53,6 +53,11 @@ class LevelWalk {
     Targets initial_{}, held_{};
     Triple speed_{}, from_{}, plan_{};
     int lift_id_{-1};
+    int recover_{}, neutral_{}, outside_{};
+    bool lockout_{}, gentle_{};
+    Triple previous_command_{};
+    int stable_ticks_{}, roll_samples_{};
+    double roll_energy_{};
     bool parked_{};
     double time_{}, clock_{}, heading_{}, nudge_{};
     bool active_{}, stepping_{};
@@ -76,6 +81,8 @@ class LevelWalk {
         return true;
     }
     void begin(const State& st, const Triple& c, const Targets& from) {
+        roll_energy_ = 0.;
+        roll_samples_ = stable_ticks_ = outside_ = 0;
         parked_ = false;
         active_ = true;
         stepping_ = needs_steps(c);
@@ -84,7 +91,7 @@ class LevelWalk {
         heading_ = st.rpy[2];
         initial_ = from;
         time_ = clock_ = dt/2;
-        nudge_ = -.012 * std::clamp(c[1]/.05, 0., 1.);
+        nudge_ = -.0092 * std::clamp(c[1]/.05, 0., 1.);
         for (int i = 0; i < 4; ++i) {
             const double side = i%2 ? -1. : 1.;
             const double r = st.q[4*i], a = st.q[4*i+1], b = a + st.q[4*i+2];
@@ -109,23 +116,6 @@ class LevelWalk {
     void advance(const Triple& c) {
         time_ += dt;
         if (needs_steps(c)) {
-            if (parked_ && clock_ > start + 1.74*period) {
-                // After a pause, stand on the diagonal nearest the COM.
-                for (auto& foot : feet_) {
-                    foot.anchor += foot.stroke;
-                    foot.stroke = 0.;
-                }
-                const double da = (feet_[0].anchor+feet_[3].anchor)*.5+nudge_-mid;
-                const double db = (feet_[1].anchor+feet_[2].anchor)*.5+nudge_-mid;
-                const bool swing_a = std::abs(db) <= std::abs(da);
-                const double phase = (swing_a ? 2. : 2.5) - (.5-swing)/2;
-                clock_ = start + period*phase;
-                for (int i=0; i<4; ++i)
-                    feet_[i].cycle = static_cast<int>(phase - ((i==0||i==3)?0.:.5));
-                speed_[1] = std::clamp(4.5*(swing_a ? db : da),-.045,.045);
-                from_ = plan_ = speed_;
-                lift_id_ = -1;
-            }
             parked_ = false;
             clock_ += dt;
         } else {
@@ -154,56 +144,214 @@ class LevelWalk {
         }
     }
 
-    Targets generate(const State& st) {
-        const double u = stepping_ ? (clock_-start)/period : -.4;
-        const double prep = ease(time_/.51), cruise = ease((time_-.26)/.30);
-        const double vx = ease(time_/.18)*speed_[0];
-        const double turn = cruise*speed_[2];
-        const double vy = lateral_speed(speed_[1]);
-        const double blend = ease(time_/.18);
-        const double yaw = std::clamp(95.*wrap(heading_-st.rpy[2]) +
-                                      22.*(turn-st.gyro[2]), -6., 6.);
-        heading_ = wrap(heading_ + dt*turn);
-        std::array<double,4> load{};
-        double pressure_y = 0.;
-        Targets result{};
-        for (int i = 0; i < 4; ++i) {
-            auto& leg = feet_[i];
-            const int j = 4*i;
-            const double f = i < 2 ? 1. : -1., side = i%2 ? -1. : 1.;
-            const double phase = u - (f*side > 0. ? 0. : .5);
-            const double p = phase - std::floor(phase);
-            const double first = prep * (1.-ease(phase/swing));
-            // Static trim fitted in the stock MJCF to balance the two
-            // diagonal pairs during rolling. No measured torques are used.
-            const double share = !stepping_ ? (.5-.046*f*side*prep) :
-                                 (u < -(.5-swing)/2 ? .5 : transfer(p));
-            load[i] = .5*share*(1.+side*(.125*(1.-prep)+1.30*first*leg.bias));
+    struct RimGaps {
+        double lowest, loaded;
+    };
+    RimGaps rim_gaps(const State& st) const {
+        // Heights of the four lowest rim points, in world z relative to the base origin.
+        // Only q and IMU are used. Common translation cancels in the difference.
+        const double roll=st.rpy[0], pitch=st.rpy[1];
+        const double sp=std::sin(pitch), cp=std::cos(pitch);
+        std::array<double,4> z{};
+        for (int i=0; i<4; ++i) {
+            const double f=(i<2 ? 1.:-1.), side=(i%2 ? -1.:1.);
+            const double r=roll-st.q[4*i];
+            const double a=st.q[4*i+1], b=a+st.q[4*i+2];
+            const double x=f*front+link*(std::sin(a)+std::sin(b));
+            const double d=link*(std::cos(a)+std::cos(b));
+            const double axis=cp*std::sin(r);
+            const double up=-sp*x+cp*(side*hip*std::sin(roll)-d*std::cos(r))+
+                            side*(rim-.0185)*axis;
+            z[i]=up-wheel*std::sqrt(std::max(0.,1.-axis*axis))-.0185*std::abs(axis);
+        }
+        // Two wheels that belong to the same loaded diagonal should be
+        // almost coplanar. Disregard this signal during weight transfer.
+        const double u = (clock_ - start) / period;
+        const double fraction = transfer(u - std::floor(u));
+        const double gap = std::max(fraction > .82 ? std::abs(z[0]-z[3]) : 0.,
+                                    1.-fraction > .82 ? std::abs(z[1]-z[2]) : 0.);
+        std::sort(z.begin(),z.end());
+        return {z[1]-z[0],gap};
+    }
 
-            // Integrate the desired contact displacement during stance. The
-            // swing stroke is fixed at liftoff, even on a velocity reversal.
-            const double lateral = vy + speed_[2]*f*(front+x0);
-            const double rate = cruise*lateral;
+    bool should_yield(const State& st, const Triple& cmd) {
+        const auto gap = rim_gaps(st);
+        outside_ = std::clamp(outside_ + (gap.lowest > .00196 ? 1 : -1), 0, 9);
+        // Only compare tilt trends under a settled command. The early
+        // rolling motion provides a per-start reference on the nominal model.
+        if (time_ > .94 && time_ < 2.10) {
+            roll_energy_ += st.rpy[0]*st.rpy[0];
+            ++roll_samples_;
+        }
+        const double rms = std::sqrt(roll_energy_/std::max(1, roll_samples_));
+        const double margin = std::clamp(46.*(rms-.0106), 0., .068);
+        const double tilt = std::max(std::abs(st.rpy[0]+.078*st.gyro[0]),
+                                     std::abs(st.rpy[1]+.078*st.gyro[1]));
+        const bool lateral = std::abs(cmd[1]) > .2*std::abs(cmd[2])+std::abs(cmd[0]);
+        const bool outward = std::abs(st.gyro[0]) > .010 && st.gyro[0]*st.rpy[0] >= 0.;
+        const bool alarm = lateral && outward && tilt > .04+margin;
+        const bool stable = stable_ticks_*dt > 2.42 && time_ > 2.42;
+        if (outside_ < 2 && !(stable && (gap.loaded > .00255 || alarm))) return false;
+        gentle_ = tilt < .026 && std::abs(st.gyro[0]) < .34 && gap.loaded < .003;
+        return true;
+    }
+
+    void handoff(const State& st, Targets& stock) {
+        // Re-evaluate the stock target every tick. Preserve the initial
+        // measured angles on the twelve leg joints, not a virtual foothold.
+        const int duration = gentle_ ? 12 : 26;
+        const double t = static_cast<double>(recover_)/duration;
+        const double linear = gentle_ ? .78 : .90;
+        const double w = t*linear + ease(t)*(1.-linear);
+        stock = mix(held_,stock,w);
+        speed_[2] = ramp(speed_[2],0.,.016);
+        const double turn = ease((time_+recover_*dt-.338)/.285)*speed_[2];
+        heading_ = wrap(heading_ + dt*turn);
+        const double align = std::clamp(8.*wrap(heading_-st.rpy[2])-st.gyro[2],-2.,2.);
+        for (int j=0; j<4; ++j)
+            stock.velocity[4*j+3] += (j%2 ? -1.:1.)*w*(1.-w)*4.*align;
+        if (++recover_ > duration) { reset(); lockout_=true; }
+    }
+
+    using Four = std::array<double,4>;
+    struct Step {
+        double phase, p, first;
+    };
+    static Step progress(int i, double u, double prep) {
+        const double phase = u - ((i==0 || i==3) ? 0. : .5);
+        return {phase, phase - std::floor(phase), prep*(1.-ease(phase/swing))};
+    }
+
+    // Small asymmetric cross-axis trims fitted in the nominal MJCF.
+    static double lateral(const Triple& v) {
+        return lateral_speed(v[1]) + (v[2]>=0. ? -.024 : .018)*v[2];
+    }
+
+    // Plan in pairs. Expand narrow target spans gradually, transferring most
+    // of the adjustment to the less loaded side. Distances are in metres.
+    static void separate(Four& y, const Four& load) {
+        constexpr double span = .163, soft = .00121;
+        for (int i=0; i<4; i+=2) {
+            const double x = span - (y[i]-y[i+1]);
+            const double correction = std::abs(x)<soft ?
+                (x+soft)*(x+soft)/(4.*soft) : std::max(0.,x);
+            const double share = load[i+1]/std::max(1e-6,load[i]+load[i+1]);
+            const double left = .5+.831*(share-.5);
+            y[i] += left*correction;
+            y[i+1] -= (1.-left)*correction;
+        }
+    }
+
+    // Extra local correction from measured joint angles. Project opposing
+    // lower-leg cylinders onto body y, then predict closure over 28.8 ms.
+    // This approximates the MJCF collision shapes, not a contact guarantee.
+    static void clearance(const State& st, const Four& load, Targets& result) {
+        for (int i=0; i<4; i+=2) {
+            double gap=0., closing=0.;
+            for (int k=0; k<2; ++k) {
+                const int j=4*(i+k);
+                const double s=(k==0 ? 1. : -1.);
+                const double r=st.q[j], a=st.q[j+1], b=a+st.q[j+2];
+                const double dr=st.dq[j], da=st.dq[j+1], db=da+st.dq[j+2];
+                const double d=link*(std::cos(a)+std::cos(b));
+                const double dd=-link*(std::sin(a)*da+std::sin(b)*db);
+                const double y=std::sin(r), c=std::cos(r);
+                gap+=hip+.0549*c-s*d*y-.040*std::abs(y);
+                closing+=.0549*y*dr+s*(dd*y+d*c*dr)+.04*std::copysign(1.,y)*c*dr;
+            }
+            const double anticipate=std::clamp(.0288*closing,-.0022,.025);
+            const double adjust=std::clamp(5.45*(.00997-gap+anticipate),0.,.123);
+            const double left=load[i+1]/std::max(1.e-7,load[i]+load[i+1]);
+            const double bias=.307*(2.*left-1.);
+            result.position[4*i]     -= (1.+bias)*adjust;
+            result.position[4*(i+1)] += (1.-bias)*adjust;
+            result.velocity[4*i]     -= (1.+bias)*5.72*adjust;
+            result.velocity[4*(i+1)] += (1.-bias)*5.72*adjust;
+        }
+    }
+
+    void placement(double u, double prep, double cruise, Four& y, Four& load) {
+        const double track = stepping_ ? x0 : -.022;
+        for (int i=0; i<4; ++i) {
+            auto& leg = feet_[i];
+            const double f=i<2 ? 1. : -1., side=i%2 ? -1. : 1.;
+            const auto [phase,p,first] = progress(i,u,prep);
+            const double share = !stepping_ ? (.5-.049*f*side*prep) :
+                                 (u < -(.5-swing)/2 ? .5 : transfer(p));
+            load[i] = .5*share*(1.+side*(.125*(1.-prep)+(stepping_ ? 1. : 1.3)*first*leg.bias));
+
+            // Integrate the desired contact displacement during stance. A
+            // reversal can only set the next stroke, never the current one.
+            const double v = lateral(speed_) + speed_[2]*f*(front+track);
+            const double rate = cruise*v;
             if (phase >= 0. && leg.cycle != static_cast<int>(phase)) {
                 leg.cycle = static_cast<int>(phase);
                 leg.anchor += leg.stroke;
-                const double target = mid + side*(leg.cycle ? width : .146);
-                const double upcoming = lateral_speed(plan_[1]) + plan_[2]*f*(front+x0);
-                // Integrate to the middle of the next single-support interval.
-                // The symmetric double-support ramp has mean (old+new)/2.
+                const double next = lateral(plan_) + plan_[2]*f*(front+track);
+                const double pad = .132*std::max(0.,-next) + .348*std::max(0.,std::abs(next)-.048)
+                                   + .14*std::abs(next-v);
+                const double bias = leg.cycle==0 ? .0026 : leg.cycle==1 ? .0015 : 0.;
+                const double target = mid + side*(leg.cycle ? width+pad : .1225)
+                    + bias*std::clamp(v/.05,-1.,1.) + side*(leg.cycle==1 ? .0004 : 0.);
                 leg.stroke = target - leg.anchor - nudge_ +
-                    period*((.25+.5*swing)*lateral+.25*upcoming) + rate*(dt/2-p*period);
+                    period*((.25+.5*swing)*v+.25*next) + rate*(dt/2-p*period);
             }
-            const double y = leg.anchor + prep*nudge_ - rate*dt/2 +
-                                  (phase >= 0. ? leg.stroke*ease(p/swing) : 0.);
+            const double trim=stepping_ ? 0. : ease((time_-.08)/3.4)*(.002*side+.017);
+            y[i] = leg.anchor + prep*nudge_ + trim - rate*dt/2 +
+                   (phase >= 0. ? leg.stroke*ease(p/swing) : 0.);
             leg.anchor -= rate*dt;
-            pressure_y += load[i] * y;
-            const double x = leg.x*(1.-prep) + prep*f*x0 -
-                (stepping_ ? f*side*(front+x0)*first*leg.bias : 0.);
-            const double lift = phase >= 0. && p < swing ?
-                std::pow(std::max(0.,std::sin(pi*p/swing)),3.4) : 0.;
-            const double height = .419 + .024*ease((u-1.25)/.48) -
-                                  (phase < 1. ? .0197 : .0172)*lift;
+        }
+        if (stepping_) separate(y,load);
+    }
+
+    Targets generate(const State& st) {
+        const double u = stepping_ ? (clock_-start)/period : -.4;
+        const double prep = ease(time_/(stepping_ ? .53 : .51));
+        const double cruise = ease((time_-(stepping_ ? .338 : .26))/(stepping_ ? .285 : .3));
+        const double blend = ease(time_/.18);
+        const double vx = blend*(speed_[0] + (speed_[1]>=0. ? .014 : .017)*speed_[1]
+                                          + (speed_[2]>=0. ? .010 : -.0)*speed_[2]);
+        const double turn = cruise*speed_[2];
+        const double yaw = std::clamp(95.*wrap(heading_-st.rpy[2]) +
+                                      22.*(turn-st.gyro[2]), -6., 6.);
+        heading_ = wrap(heading_ + dt*turn);
+
+        Four planned{}, load{};
+        placement(u,prep,cruise,planned,load);
+        double pressure_y=0.;
+        Targets result{};
+        for (int i=0; i<4; ++i) {
+            const auto& leg=feet_[i];
+            const int j=4*i;
+            const double f=i<2 ? 1. : -1., side=i%2 ? -1. : 1.;
+            const auto [phase,p,first] = progress(i,u,prep);
+            const double y=planned[i];
+            pressure_y += load[i]*y;
+
+            // First placement spans more lateral travel. Peak earlier and
+            // touch down sooner than on the subsequent, shorter strokes.
+            double x, height;
+            if (stepping_) {
+                const bool early=phase<1.;
+                const double span=std::clamp((p/swing)/(early ? 1.-.0662 : 1.),0.,1.);
+                const double bend=span+.31*span*(1.-span);
+                const bool airborne=phase>=0. && p<swing;
+                const double theta=early ? pi*bend : pi*p/swing;
+                const double lift=airborne ?
+                    std::pow(std::max(0.,std::sin(theta)),2.4+(early ? -.44 : 0.)) : 0.;
+                x = leg.x*(1.-prep) + prep*f*x0 - prep*side*.0086 - side*f*prep*.0011
+                    - f*side*(front+x0)*first*(leg.bias*.79)*(1.-f*.7) - first*f*.0056
+                    + f*lift*(early ? .009 : .0043) + (early ? f*lift*(.00551*(2.*span-1.)) : 0.);
+                // Per-leg clearance trim fitted to the loaded MJCF. Blend with
+                // the command during a change of direction, never use world pose.
+                const double skew = std::clamp((speed_[2]-speed_[1])/.05,0.,1.);
+                const double trim = .0025*skew - .00035*f + .00014*side - .00006*side*f;
+                const double rise = early ? .0129 : .01149 + (phase<2. ? -.0031 : trim);
+                height = .4204 + .0253*ease((u-.445)/.25) - rise*lift + .0018*prep*first;
+            } else {
+                x = leg.x*(1.-prep) + prep*f*(-.022) + prep*(i<2 ? .006 : .012);
+                height = .004*prep + .419;
+            }
             // Closed-form leg IK including the wheel's bottom contact point.
             const double lateral_arm = y - side*hip;
             const double d = std::sqrt(height*height + lateral_arm*lateral_arm - rim*rim) - wheel;
@@ -220,8 +368,21 @@ class LevelWalk {
             // Cancel spin from knee and hip articulation, including rolling
             // the supporting wheel to change its fore-aft position.
             const double va = result.velocity[j+1], vb = va + result.velocity[j+2];
-            const double roll_x = (.9/.63)*link*(std::cos(a)*va+std::cos(a+k)*vb);
-            result.velocity[j+3] = -(vx-turn*y+roll_x)/wheel - vb + side*.095*yaw;
+            const double roll_x = ((stepping_ ? 1.14 : .9)/.63)*link*(std::cos(a)*va+std::cos(a+k)*vb);
+            double spin = -(vx-turn*y+roll_x)/wheel - vb*(stepping_ ? 1.16 : 1.)
+                         + side*(stepping_ ? .023 : .095)*yaw;
+            if (stepping_) {
+                const double measured=st.dq[j+3];
+                if (phase>=0. && p<swing) {
+                    const double flight=std::min(1.,2.*std::sin(pi*p/swing));
+                    spin += (measured-spin)*flight*.60;
+                }
+                spin *= 1.+(.925-1.)*ease((u-.54)/.5);
+                const double early=1.-ease((u-.89)/.43);
+                const double factor=.556*early+.65*(1.-early);
+                spin=measured+factor*std::clamp(spin-measured,-10.,10.);
+            }
+            result.velocity[j+3]=spin;
 
             // Approximate gravity moments from the official MJCF link masses.
             // Use position offsets with the stock 80 Nm/rad PD gains. No
@@ -239,10 +400,12 @@ class LevelWalk {
             result.position[j+1] = a + cs*(9.81*mx-normal*x)/80.;
             result.position[j+2] = k + cs*(9.81*mk-normal*(x-d1))/80.;
         }
-        const double ff = weight*.92*(pressure_y-mid)*ease((u-.5)/.42);
+        const double ff = weight*(stepping_ ? .896 : .92)*(pressure_y-(stepping_ ? mid : .0288))
+                          *ease((u-.5)/.42);
         const double roll = std::clamp(ff-2.42*st.gyro[0],-8.,8.);
-        for (int i = 0; i < 4; ++i)
+        for (int i=0; i<4; ++i)
             result.position[4*i] += load[i]*(roll + (i<2 ? 2.30 : -2.30)*yaw)/80.;
+        if (stepping_) clearance(st,load,result);
         return mix(initial_,result,blend);
     }
 
@@ -272,11 +435,38 @@ public:
         const bool tilt = std::abs(st.rpy[0]) > .12 || std::abs(st.rpy[1]) > .12 ||
                           std::abs(st.gyro[0]) > 1.6 || std::abs(st.gyro[1]) > 1.6;
         if (tilt) {
+            const bool armed = active_ || exit_ticks_ || recover_ || lockout_;
             reset();
+            lockout_ = armed;
             inhibit_ = 40;
             return false;
         }
         if (inhibit_) { --inhibit_; return false; }
+        // A non-level handoff latches until 20 consecutive neutral commands.
+        if (lockout_) {
+            if (needs_steps(cmd) || std::abs(cmd[0])>.002) neutral_=0;
+            else if (++neutral_>=20) reset();
+            return false;
+        }
+        if (!active_ || !needs_steps(cmd) ||
+            std::abs(cmd[1]-previous_command_[1]) > .002 ||
+            std::abs(cmd[2]-previous_command_[2]) > .004 ||
+            std::abs(cmd[0]-previous_command_[0]) > .002) {
+            stable_ticks_ = 0;
+        } else {
+            stable_ticks_ = std::min(stable_ticks_+1,300);
+        }
+        previous_command_ = cmd;
+        if (active_ && stepping_ && small(cmd) && time_ > .62 && should_yield(st,cmd)) {
+            recover_ = 1;
+            active_ = false;
+            for (int j=0; j<16; ++j)
+                if (j%4 != 3) held_.position[j] = st.q[j];
+        }
+        if (recover_) {
+            handoff(st,stock);
+            return true;
+        }
         if (active_ && !small(cmd)) {
             exit_ticks_ = 1;
             active_ = false;
@@ -297,7 +487,10 @@ public:
             if (!small(cmd) || (!needs_steps(cmd) && std::abs(cmd[0]) <= .002) ||
                 !ready(st)) return false;
             begin(st,cmd,stock);
-        } else if (!stepping_ && needs_steps(cmd)) {
+        } else if (needs_steps(cmd) &&
+                   (!stepping_ || (parked_ && clock_ > start + 1.74*period))) {
+            // Reconstruct anchors from actual leg angles after a settled
+            // pause. Do not reuse the previous support pair's old phase.
             begin(st,cmd,held_);
         } else {
             advance(cmd);

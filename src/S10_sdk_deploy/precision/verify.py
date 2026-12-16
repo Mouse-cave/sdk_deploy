@@ -14,7 +14,7 @@ import numpy as np
 import onnxruntime as ort
 
 from baseline import XML, NET, environment
-from simulator import AXES, Start, TICK, build, command_series, measure, simulate
+from simulator import AXES, Start, TICK, WHEEL_IDS, build, command_series, measure, simulate
 from native import Runner
 
 ZERO = np.zeros(3)
@@ -177,15 +177,16 @@ def compact(run):
     return dict(ticks=len(run['active']),overridden=active,
                 max_tilt=float(np.max(abs(run['pose'][:,3:5]))),
                 peak_torque=float(np.max(abs(run['effort']))),
-                saturation=run['saturated'],
+                saturation=run['saturated'], non_wheel_contact_ms=run['unexpected'],
                 final_speed=float(np.linalg.norm(run['rates'][-10:,:2].mean(0))))
 
 
-def stress(bed):
+def stress(bed, raw=False):
     assert not bed.runners, 'Stress uses the local bridge, including injected IMU noise'
+    filename = 'stress_si.json' if raw else 'stress.json'
     rows=[]
     def trial(label,seq,**kw):
-        run = bed.test('POLICY',seq,raw=False,detailed=False,**kw)
+        run = bed.test('SI' if raw else 'POLICY',seq,raw=raw,**kw)
         item = compact(run)
         item['case'] = label
         rows.append(item)
@@ -212,7 +213,7 @@ def stress(bed):
             row,t = trial(f'exit/{axis}/{tt}',command_series((tt,cmd),(2.,(0.6,0.,0.))))
             row['delta'] = measure(t,tt,tt+2.)['delta_start_frame']
         print('delay, stop, reversal and exit',axis,flush=True)
-        save(bed.out/'stress.json',rows)
+        save(bed.out/filename,rows)
 
     choices = [Y,-Y,TURN,-TURN,X,-X,ZERO,Y*.85+TURN,-Y+TURN]
     for seed in range(100):
@@ -230,10 +231,10 @@ def stress(bed):
         for axis,cmd in enumerate(AXES):
             row,t=trial(f'mass/{i}/{axis}',command_series((7.,cmd),(1.5,ZERO)),model=model)
             row['tracked'] = measure(t,3.28,7.)['mean_body'][axis]
-    save(bed.out/'stress.json',rows)
+    save(bed.out/filename,rows)
     print('stress trajectories',len(rows),'saturated',sum(i['saturation'] for i in rows),
           'peak tilt',max(i['max_tilt'] for i in rows),flush=True)
-    assert not any(i['saturation'] for i in rows)
+    assert not any(i['saturation'] or i['non_wheel_contact_ms'] for i in rows)
 
 
 def sequences(bed):
@@ -242,7 +243,7 @@ def sequences(bed):
     for gap in (0., .2, 2.):
         for axes in itertools.permutations(range(3)):
             blocks = [part for i in axes for part in ((6., AXES[i]), (gap, ZERO))]
-            run = bed.test('SI', command_series(*blocks), raw=True, detailed=False)
+            run = bed.test('SI', command_series(*blocks), raw=True)
             row = compact(run)
             row.update(gap_seconds=gap, order=list(axes), tail_body_speeds=[])
             for k, axis in enumerate(axes):
@@ -253,7 +254,7 @@ def sequences(bed):
         print('sequences gap', gap, 'total trials', len(trials), flush=True)
         save(bed.out/'sequences.json', trials)
     for row in trials:
-        assert not row['saturation']
+        assert not row['saturation'] and not row['non_wheel_contact_ms']
         for axis, rates in zip(row['order'], row['tail_body_speeds']):
             assert np.max(np.abs(np.array(rates) - AXES[axis])) < .01, row
 
@@ -276,6 +277,131 @@ def sustained(bed):
             if mode == 'SI':
                 assert not run['saturated'] and not run['unexpected']
                 assert abs(item['full']['mean_start_frame'][axis]-.05) < .01
+
+
+def signed_windows(bed):
+    """Compare each actuator to the same stock command over identical prefixes."""
+    rows = []
+    flags = []
+    for axis, name in enumerate(('forward', 'lateral', 'yaw')):
+        for sign in (1, -1):
+            command = command_series((60., sign*AXES[axis]), (2., ZERO))
+            item = dict(axis=name, sign=sign, rms_ratio={}, max_ratio=0.)
+            for mode in (bed.ref, 'SI'):
+                run = bed.test(mode, command, raw=True)
+                metrics = {str(t): measure(run, 0., float(t)) for t in (10,16,24,30,60)}
+                cycles = run['height'][190:190+45*STRIDE].reshape(45,STRIDE,4)
+                item[mode] = dict(windows=metrics, release=measure(run, 60., 62.),
+                                  control_sha256=digest(run['control']),
+                                  trajectory_sha256=digest(run['qpos']),
+                                  torque_limit_samples=run['saturated'],
+                                  non_wheel_contact_ms=run['unexpected'],
+                                  min_cycle_peak_m=float(cycles.max(1).min()))
+                if mode == 'SI':
+                    if run['unexpected'] or run['saturated']:
+                        flags.append((name,sign,'contact or saturation'))
+                    if axis and item[mode]['min_cycle_peak_m'] <= .010:
+                        flags.append((name,sign,'lift'))
+                    for key, value in metrics.items():
+                        rms = np.array(value['rms_torque'])
+                        stock = np.array(item[bed.ref]['windows'][key]['rms_torque'])
+                        assert len(rms)==16 and np.all(stock>0)
+                        ratio = rms/stock
+                        item['rms_ratio'][key] = ratio.tolist()
+                        item['max_ratio'] = max(item['max_ratio'],float(ratio.max()))
+                        if np.any(ratio>1.):
+                            flags.append((name,sign,key,'rms',np.flatnonzero(ratio>1.).tolist()))
+                        if abs(value['mean_start_frame'][axis] - sign*.05) >= .01:
+                            flags.append((name,sign,key,'tracking'))
+            rows.append(item)
+            save(bed.out/'signed.json',rows)
+            print(name,sign,'max RMS ratio',round(item['max_ratio'],6),
+                  'cycle minimum peak',round(item['SI']['min_cycle_peak_m'],6),flush=True)
+    assert len(rows)==6 and not flags, flags
+
+
+def side_model(sign, edge, height):
+    """Use identical flat boxes perpendicular to Y at several approach phases."""
+    from xml.sax.saxutils import escape
+    path = escape(str((XML.parent/'../meshes').resolve())+'/', {'"':'&quot;'})
+    xml = XML.read_text().replace('meshdir="../meshes/"', f'meshdir="{path}"')
+    xyz = f'0 {sign*(edge+.88):.7f} {height/2:.7f}'
+    size = f'1 .88 {height/2:.7f}'
+    xml = xml.replace('</worldbody>', f'<geom name="curb" type="box" pos="{xyz}" '
+                      f'size="{size}" friction="1 .01 .001"/></worldbody>')
+    model = mj.MjModel.from_xml_string(xml)
+    model.opt.timestep = .001
+    assert model.geom('curb').id >= 0
+    return model
+
+
+def side_metrics(model, run, sign, edge):
+    # Recreate the final pose, including all four wheel hubs. Body-centre
+    # displacement alone could wrongly classify turning on a ledge as success.
+    d = mj.MjData(model)
+    d.qpos[:] = run['qpos'][-1]
+    mj.mj_forward(model,d)
+    wheels = [float(sign*d.xpos[model.body(label).id,1]) for label in WHEEL_IDS]
+    t = run['pose']
+    yaw = np.abs(t[:,5]-t[0,5])
+    data = compact(run)
+    data.update(trajectory_sha256=digest(run['qpos']), non_wheel_contact_ms=run['unexpected'],
+                max_abs_yaw_rad=float(yaw.max()), wheel_centres_m=wheels,
+                end_signed_y_m=float(sign*t[-1,1]), all_hubs_past=bool(min(wheels)>edge+.007))
+    if not run['native'] and data['overridden']:
+        off = np.flatnonzero(~run['active'])
+        end = int(off[0]) if len(off) else len(run['active'])
+        data.update(max_tilt_to_handoff_rad=float(np.max(abs(t[:end+1,3:5]))),
+                    max_abs_yaw_before_handoff_rad=float(yaw[:end+1].max()),
+                    first_stock_tick=int(end) if len(off) else None,
+                    retriggered=bool(np.any(run['active'][end:])))
+    return data
+
+
+def lateral_steps(extra):
+    if extra:
+        rng = np.random.default_rng(731008)
+        edges = rng.uniform(.178, .42, 150)
+        rises = rng.choice([.002,.005,.008,.012,.014,.018,.026,.033,.038], 150)
+        rises += rng.uniform(-.00065, .00065, 150)
+        for i, (edge, height) in enumerate(zip(edges, rises)):
+            yield 1-2*(i%2), round(float(edge), 6), round(float(height), 6), 18.
+        return
+
+    for height in (.008,.012,.005,.015,.030,.002):
+        for edge in (.193,.215,.235,.245,.266,.286,.302,.326,.355):
+            for sign in (1,-1):
+                yield sign, edge, height, 20.
+
+
+def transverse(bed, extra=False):
+    """Compare both policies at every step. A stopped robot has not traversed."""
+    filename = 'sampled.json' if extra else 'transverse.json'
+    items, flags = [], []
+    tests = list(lateral_steps(extra))
+    assert len(tests) == len(set(tests)) == (150 if extra else 108)
+    for sign, edge, height, seconds in tests:
+        model = side_model(sign, edge, height)
+        commands = command_series((seconds,sign*Y))
+        item = dict(height_m=height, edge_m=edge, sign=sign, seconds=seconds)
+        for mode in (bed.ref, 'SI'):
+            run = bed.test(mode, commands, raw=True, model=model)
+            item[mode] = side_metrics(model, run, sign, edge)
+        trial = item['SI']
+        if (trial['non_wheel_contact_ms'] or trial['saturation'] or
+                trial.get('retriggered') or
+                (item[bed.ref]['all_hubs_past'] and not trial['all_hubs_past'])):
+            flags.append((height,edge,sign))
+        items.append(item)
+        if len(items)%18 == 0 or len(items)==len(tests):
+            save(bed.out/filename,items)
+            print('Y step', filename, 'total pairs',len(items),'flagged',len(flags),flush=True)
+    print('yaw excursions above 0.288 rad',
+          sum(row['SI']['max_abs_yaw_rad']>.288 for row in items),'out of',len(items))
+    for mode in (bed.ref, 'SI'):
+        print(mode, 'all hubs past edge',sum(row[mode]['all_hubs_past'] for row in items),
+              'max tilt', max(row[mode]['max_tilt'] for row in items))
+    assert len(items)==len(tests) and not flags, flags
 
 
 def passthrough(bed):
@@ -312,7 +438,8 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--native-dir',type=Path)
     parser.add_argument('--suite',choices=('flat', 'ramp', 'curb', 'stress',
-                                                   'sequences', 'sustained', 'passthrough'),
+                                                   'sequences', 'sustained', 'passthrough',
+                                                   'signed', 'stress_si', 'transverse', 'sampled'),
                         default='flat')
     parser.add_argument('--record',action='store_true',help='Save local NPZ playback files')
     opts=parser.parse_args()
@@ -336,8 +463,12 @@ def main():
             sustained(bed)
         elif opts.suite=='passthrough':
             passthrough(bed)
+        elif opts.suite=='signed':
+            signed_windows(bed)
+        elif opts.suite in ('transverse', 'sampled'):
+            transverse(bed, extra=opts.suite=='sampled')
         else:
-            stress(bed)
+            stress(bed, raw=opts.suite=='stress_si')
 
 
 if __name__=='__main__':

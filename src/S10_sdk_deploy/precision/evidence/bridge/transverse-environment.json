@@ -1,0 +1,11 @@
+{
+  "reference": "OFF",
+  "interface": "test bridge",
+  "mujoCo": "3.4.0",
+  "numpy": "1.26.4",
+  "python_onnxruntime": "1.23.2",
+  "header_sha256": "0fd99406c18123a01bce17e97a8b49acab913df698f6eddf8d04f29d3ccf82e8",
+  "physics_ms": 1,
+  "control_ms": 20,
+  "warmup_seconds": 4.5
+}

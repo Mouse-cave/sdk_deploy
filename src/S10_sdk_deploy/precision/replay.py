@@ -76,7 +76,7 @@ def paint(m,r,d,axis,data,frame):
         color=[AMBER,TEAL][col]
         pen.rectangle((x,111,x+W-1,523),fill='#142731')
         pen.rectangle((x,111,x+W-1,113),fill=color)
-        put(x+17,143,['官方原策略','低速候选'][col],24,color)
+        put(x+17,143,['官方原策略','低速候选 R2'][col],24,color)
         value=delta[2*frame+2,axis]
         readout=f'{math.degrees(value):+.2f}°' if axis==2 else f'{value*100:+.2f} cm'
         put(x+W-18,143,readout,25,PALE,True,'rm')
@@ -128,6 +128,7 @@ def main():
              'rgb24','-s','1280x720','-r',str(FPS),'-i','pipe:0','-an','-vf',
              'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264',
              '-threads','3','-preset','medium','-crf','18','-colorspace','bt709',
+             '-color_primaries','bt709','-color_trc','bt709',
              '-movflags','+faststart',str(args.folder/'S10-SI.mp4')]
         ff=subprocess.Popen(cmd,stdin=subprocess.PIPE)
     try:

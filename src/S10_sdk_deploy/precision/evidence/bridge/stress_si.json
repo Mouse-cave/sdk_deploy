@@ -1,0 +1,3315 @@
+[
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.010686908823978377,
+    "peak_torque": 5.9146660700836176,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0010656033208438773,
+    "case": "latency/0/-1.0/0",
+    "tracked": -0.04986412059802594
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.010684675957972282,
+    "peak_torque": 5.9146660700836176,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0010501892616452265,
+    "case": "latency/0/-1.0/5",
+    "tracked": -0.049864144584490684
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.010689511207659748,
+    "peak_torque": 5.9146660700836176,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0010315398991030786,
+    "case": "latency/0/-1.0/10",
+    "tracked": -0.04986391378454075
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.010692912318699612,
+    "peak_torque": 5.9146660700836176,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0010081984658428876,
+    "case": "latency/0/-1.0/15",
+    "tracked": -0.04986345122802472
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.010693479345896153,
+    "peak_torque": 5.9146660700836176,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0009859517781513538,
+    "case": "latency/0/-1.0/19",
+    "tracked": -0.04986298409932623
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.010689948442159829,
+    "peak_torque": 6.880004154778794,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008831669180495527,
+    "case": "latency/0/1.0/0",
+    "tracked": 0.049957820844699324
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.010687816877461098,
+    "peak_torque": 6.880004154778794,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008754836061089533,
+    "case": "latency/0/1.0/5",
+    "tracked": 0.04995789119775182
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.010692864667028734,
+    "peak_torque": 6.880004154778794,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008666394642517006,
+    "case": "latency/0/1.0/10",
+    "tracked": 0.049958213238549466
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.010696321810080666,
+    "peak_torque": 6.880004154778794,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008579833527377737,
+    "case": "latency/0/1.0/15",
+    "tracked": 0.04995877475434054
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.010696831599415507,
+    "peak_torque": 6.880004154778794,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000851504539271635,
+    "case": "latency/0/1.0/19",
+    "tracked": 0.049959300623964774
+  },
+  {
+    "ticks": 448,
+    "overridden": 448,
+    "max_tilt": 0.01061358814919866,
+    "peak_torque": 5.9143226967609195,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00030259291962768256,
+    "case": "reverse/0/-1.0/3.96",
+    "reversed": 0.05004148982133045
+  },
+  {
+    "ticks": 456,
+    "overridden": 456,
+    "max_tilt": 0.01061292191813786,
+    "peak_torque": 5.9143226967609195,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00030140694077915477,
+    "case": "reverse/0/-1.0/4.12",
+    "reversed": 0.050038902222618274
+  },
+  {
+    "ticks": 464,
+    "overridden": 464,
+    "max_tilt": 0.010612328315713146,
+    "peak_torque": 5.9143226967609195,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003002928917132444,
+    "case": "reverse/0/-1.0/4.28",
+    "reversed": 0.050036443689813824
+  },
+  {
+    "ticks": 472,
+    "overridden": 472,
+    "max_tilt": 0.010611782912412437,
+    "peak_torque": 5.9143226967609195,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000299247032825504,
+    "case": "reverse/0/-1.0/4.44",
+    "reversed": 0.050034111356072754
+  },
+  {
+    "ticks": 480,
+    "overridden": 480,
+    "max_tilt": 0.010611278405480906,
+    "peak_torque": 5.9143226967609195,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002982657651590977,
+    "case": "reverse/0/-1.0/4.6",
+    "reversed": 0.050031902905336004
+  },
+  {
+    "ticks": 488,
+    "overridden": 488,
+    "max_tilt": 0.01061080416972293,
+    "peak_torque": 5.9143226967609195,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00029734561335493376,
+    "case": "reverse/0/-1.0/4.76",
+    "reversed": 0.050029812681795446
+  },
+  {
+    "ticks": 496,
+    "overridden": 496,
+    "max_tilt": 0.010610350983128748,
+    "peak_torque": 5.9143226967609195,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002964832085290943,
+    "case": "reverse/0/-1.0/4.92",
+    "reversed": 0.050027833627751636
+  },
+  {
+    "ticks": 504,
+    "overridden": 504,
+    "max_tilt": 0.010609911107384644,
+    "peak_torque": 5.9143226967609195,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00029567528772382926,
+    "case": "reverse/0/-1.0/5.08",
+    "reversed": 0.05002595973151571
+  },
+  {
+    "ticks": 448,
+    "overridden": 448,
+    "max_tilt": 0.010647107238535607,
+    "peak_torque": 6.880004154778839,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00027288735056026455,
+    "case": "reverse/0/1.0/3.96",
+    "reversed": -0.049949455392105095
+  },
+  {
+    "ticks": 456,
+    "overridden": 456,
+    "max_tilt": 0.010646498174427695,
+    "peak_torque": 6.880004154778839,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00027409583811673066,
+    "case": "reverse/0/1.0/4.12",
+    "reversed": -0.049952277084002544
+  },
+  {
+    "ticks": 464,
+    "overridden": 464,
+    "max_tilt": 0.010645901701006806,
+    "peak_torque": 6.880004154778839,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000275235680235776,
+    "case": "reverse/0/1.0/4.28",
+    "reversed": -0.0499549543652228
+  },
+  {
+    "ticks": 472,
+    "overridden": 472,
+    "max_tilt": 0.01064532767352609,
+    "peak_torque": 6.880004154778839,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00027631000096175286,
+    "case": "reverse/0/1.0/4.44",
+    "reversed": -0.04995749385355903
+  },
+  {
+    "ticks": 480,
+    "overridden": 480,
+    "max_tilt": 0.010644772073892878,
+    "peak_torque": 6.880004154778839,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002773220745527102,
+    "case": "reverse/0/1.0/4.6",
+    "reversed": -0.049959899415505035
+  },
+  {
+    "ticks": 488,
+    "overridden": 488,
+    "max_tilt": 0.010644230839789298,
+    "peak_torque": 6.880004154778839,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002782750891495154,
+    "case": "reverse/0/1.0/4.76",
+    "reversed": -0.04996217671302383
+  },
+  {
+    "ticks": 496,
+    "overridden": 496,
+    "max_tilt": 0.010643700192592906,
+    "peak_torque": 6.880004154778839,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002791721600490764,
+    "case": "reverse/0/1.0/4.92",
+    "reversed": -0.049964333354997205
+  },
+  {
+    "ticks": 504,
+    "overridden": 504,
+    "max_tilt": 0.010643177529277046,
+    "peak_torque": 6.880004154778839,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002800163137458005,
+    "case": "reverse/0/1.0/5.08",
+    "reversed": -0.04996637658762427
+  },
+  {
+    "ticks": 295,
+    "overridden": 240,
+    "max_tilt": 0.010809538720883772,
+    "peak_torque": 8.553778034877864,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8376161793653895,
+    "case": "exit/0/3.9",
+    "delta": [
+      1.319850508704845,
+      -0.01238950233368792,
+      -0.024706708207546065
+    ]
+  },
+  {
+    "ticks": 303,
+    "overridden": 248,
+    "max_tilt": 0.010806890935671765,
+    "peak_torque": 8.551576814617167,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8376126862883483,
+    "case": "exit/0/4.06",
+    "delta": [
+      1.3197969973937715,
+      -0.012422649010413827,
+      -0.024774347781619695
+    ]
+  },
+  {
+    "ticks": 311,
+    "overridden": 256,
+    "max_tilt": 0.010803881072089454,
+    "peak_torque": 8.549327267330996,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8376135423940718,
+    "case": "exit/0/4.22",
+    "delta": [
+      1.319739385413872,
+      -0.012464637668902588,
+      -0.024852292906946818
+    ]
+  },
+  {
+    "ticks": 319,
+    "overridden": 264,
+    "max_tilt": 0.010799780716792214,
+    "peak_torque": 8.547136417305893,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8376127599601565,
+    "case": "exit/0/4.38",
+    "delta": [
+      1.3196835334727146,
+      -0.01250812805891205,
+      -0.024931590948368727
+    ]
+  },
+  {
+    "ticks": 327,
+    "overridden": 272,
+    "max_tilt": 0.010796091698144833,
+    "peak_torque": 8.54506790132033,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8376103347765436,
+    "case": "exit/0/4.54",
+    "delta": [
+      1.3196254185304277,
+      -0.012551289863947624,
+      -0.02501045137530017
+    ]
+  },
+  {
+    "ticks": 335,
+    "overridden": 280,
+    "max_tilt": 0.010792127716858172,
+    "peak_torque": 8.54306205905294,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.837606211170877,
+    "case": "exit/0/4.7",
+    "delta": [
+      1.3195699144023225,
+      -0.012594049334817876,
+      -0.02508788374941528
+    ]
+  },
+  {
+    "ticks": 343,
+    "overridden": 288,
+    "max_tilt": 0.01078897744224339,
+    "peak_torque": 8.541185581158347,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8375960595336986,
+    "case": "exit/0/4.86",
+    "delta": [
+      1.3195181008066579,
+      -0.012634876112210532,
+      -0.02516507516478181
+    ]
+  },
+  {
+    "ticks": 351,
+    "overridden": 296,
+    "max_tilt": 0.010785909010477037,
+    "peak_torque": 8.539464194781113,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.837585753179547,
+    "case": "exit/0/5.02",
+    "delta": [
+      1.3194674275973746,
+      -0.012672867946854528,
+      -0.025239313043194166
+    ]
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.02657416279333617,
+    "peak_torque": 12.014824180414308,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0007372855336073053,
+    "case": "latency/1/-1.0/0",
+    "tracked": -0.04998601610122962
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.023093418636991613,
+    "peak_torque": 12.145472902109963,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0007371109861036791,
+    "case": "latency/1/-1.0/5",
+    "tracked": -0.04939606823114283
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.01976041580156834,
+    "peak_torque": 12.179442412897592,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0005892015632405139,
+    "case": "latency/1/-1.0/10",
+    "tracked": -0.049408004292546735
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.020191499007034163,
+    "peak_torque": 12.42120363226884,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0005254817359796455,
+    "case": "latency/1/-1.0/15",
+    "tracked": -0.04911846540415974
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.020063335098158424,
+    "peak_torque": 12.619038844872502,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0005072530941256361,
+    "case": "latency/1/-1.0/19",
+    "tracked": -0.049048965133960405
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.01621293989414404,
+    "peak_torque": 12.865538857211547,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003345179131883205,
+    "case": "latency/1/1.0/0",
+    "tracked": 0.04834503445353944
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.016156046804991855,
+    "peak_torque": 12.862723941682102,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00031377550952033426,
+    "case": "latency/1/1.0/5",
+    "tracked": 0.04802633964794017
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.016297731902982993,
+    "peak_torque": 12.80852874831115,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003068606926729517,
+    "case": "latency/1/1.0/10",
+    "tracked": 0.04794920410054405
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.017007475828020455,
+    "peak_torque": 12.666902644504505,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002957492774403267,
+    "case": "latency/1/1.0/15",
+    "tracked": 0.04805667170859374
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.017840482342285878,
+    "peak_torque": 12.555866161280196,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00024423332631853605,
+    "case": "latency/1/1.0/19",
+    "tracked": 0.04816690947835192
+  },
+  {
+    "ticks": 270,
+    "overridden": 270,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00047074521072827235,
+    "case": "stop/1/0",
+    "excursion": [
+      0.0023114117818386656,
+      0.010772125804503352,
+      0.0076270710242297805
+    ]
+  },
+  {
+    "ticks": 272,
+    "overridden": 272,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00033976299799181946,
+    "case": "stop/1/2",
+    "excursion": [
+      0.0016791774324477601,
+      0.009431276244152041,
+      0.005348008511252106
+    ]
+  },
+  {
+    "ticks": 274,
+    "overridden": 274,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00031696008936095107,
+    "case": "stop/1/4",
+    "excursion": [
+      0.0012608106865936279,
+      0.008551271641842119,
+      0.003554363876215173
+    ]
+  },
+  {
+    "ticks": 276,
+    "overridden": 276,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002515907665883023,
+    "case": "stop/1/6",
+    "excursion": [
+      0.001007782448321001,
+      0.008000532621437788,
+      0.004099640767953539
+    ]
+  },
+  {
+    "ticks": 278,
+    "overridden": 278,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0001938003140618843,
+    "case": "stop/1/8",
+    "excursion": [
+      0.0009709080948742595,
+      0.007695257448838727,
+      0.004338132486104852
+    ]
+  },
+  {
+    "ticks": 280,
+    "overridden": 280,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00015789236579225898,
+    "case": "stop/1/10",
+    "excursion": [
+      0.0009193138389722281,
+      0.007446309827013178,
+      0.004156851659539003
+    ]
+  },
+  {
+    "ticks": 282,
+    "overridden": 282,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00015554808309123773,
+    "case": "stop/1/12",
+    "excursion": [
+      0.0009862836534848137,
+      0.006938174583630361,
+      0.003792134117491396
+    ]
+  },
+  {
+    "ticks": 284,
+    "overridden": 284,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00016165829857084046,
+    "case": "stop/1/14",
+    "excursion": [
+      0.0007482604312107409,
+      0.006113167461570927,
+      0.0028242555206266368
+    ]
+  },
+  {
+    "ticks": 286,
+    "overridden": 286,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00018114938636660082,
+    "case": "stop/1/16",
+    "excursion": [
+      0.0004770018267575176,
+      0.005322954122071696,
+      0.0029513321537553705
+    ]
+  },
+  {
+    "ticks": 288,
+    "overridden": 288,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00019147637313687973,
+    "case": "stop/1/18",
+    "excursion": [
+      0.00023471471333343468,
+      0.004810610499635356,
+      0.0037339627885633418
+    ]
+  },
+  {
+    "ticks": 290,
+    "overridden": 290,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00019103899666873765,
+    "case": "stop/1/20",
+    "excursion": [
+      0.0003339355825835921,
+      0.004587233609677219,
+      0.003428237536603115
+    ]
+  },
+  {
+    "ticks": 292,
+    "overridden": 292,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00018260073725159695,
+    "case": "stop/1/22",
+    "excursion": [
+      0.0006226429220936758,
+      0.004457717323977723,
+      0.002283297252400566
+    ]
+  },
+  {
+    "ticks": 294,
+    "overridden": 294,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00016629245083219985,
+    "case": "stop/1/24",
+    "excursion": [
+      0.0009272099833945073,
+      0.004709823696871333,
+      0.0013487961778325935
+    ]
+  },
+  {
+    "ticks": 296,
+    "overridden": 296,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00017214445171698253,
+    "case": "stop/1/26",
+    "excursion": [
+      0.0012158306053035113,
+      0.004986658892877603,
+      0.0025974687664067735
+    ]
+  },
+  {
+    "ticks": 298,
+    "overridden": 298,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0015849906296280386,
+    "case": "stop/1/28",
+    "excursion": [
+      0.003684945462792367,
+      0.013772979515119717,
+      0.009652571710850957
+    ]
+  },
+  {
+    "ticks": 300,
+    "overridden": 300,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0013604010745974198,
+    "case": "stop/1/30",
+    "excursion": [
+      0.0032863538316746884,
+      0.012191268332587803,
+      0.008141189480758317
+    ]
+  },
+  {
+    "ticks": 302,
+    "overridden": 302,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0011342208104355056,
+    "case": "stop/1/32",
+    "excursion": [
+      0.0030439930959799454,
+      0.011352434571364143,
+      0.006580206004802138
+    ]
+  },
+  {
+    "ticks": 304,
+    "overridden": 304,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0009011469133185221,
+    "case": "stop/1/34",
+    "excursion": [
+      0.002799680167405267,
+      0.010856991536513346,
+      0.005362387927393516
+    ]
+  },
+  {
+    "ticks": 306,
+    "overridden": 306,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0006756894803664039,
+    "case": "stop/1/36",
+    "excursion": [
+      0.0026314165044374564,
+      0.01049358028865521,
+      0.004237095073509152
+    ]
+  },
+  {
+    "ticks": 308,
+    "overridden": 308,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0005032876816254617,
+    "case": "stop/1/38",
+    "excursion": [
+      0.002656225535482481,
+      0.010408814165138688,
+      0.0029250014315625027
+    ]
+  },
+  {
+    "ticks": 310,
+    "overridden": 310,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00040038742020802825,
+    "case": "stop/1/40",
+    "excursion": [
+      0.002923894755532673,
+      0.010532586682948432,
+      0.0015486182763586754
+    ]
+  },
+  {
+    "ticks": 312,
+    "overridden": 312,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00036014575834230597,
+    "case": "stop/1/42",
+    "excursion": [
+      0.00311516950068083,
+      0.01069183470756637,
+      0.002669899384798816
+    ]
+  },
+  {
+    "ticks": 314,
+    "overridden": 314,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003841407145379741,
+    "case": "stop/1/44",
+    "excursion": [
+      0.003331307911840216,
+      0.010827444585439118,
+      0.0028587120360862583
+    ]
+  },
+  {
+    "ticks": 316,
+    "overridden": 316,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00040988254926701954,
+    "case": "stop/1/46",
+    "excursion": [
+      0.0033589379466036316,
+      0.010323078450168605,
+      0.002490514466339508
+    ]
+  },
+  {
+    "ticks": 318,
+    "overridden": 318,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003943900850113383,
+    "case": "stop/1/48",
+    "excursion": [
+      0.00317691358716386,
+      0.009170527994052512,
+      0.0015973646246176011
+    ]
+  },
+  {
+    "ticks": 320,
+    "overridden": 320,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003466243870412796,
+    "case": "stop/1/50",
+    "excursion": [
+      0.002809362316252672,
+      0.007741702014487089,
+      0.0017440424826581803
+    ]
+  },
+  {
+    "ticks": 322,
+    "overridden": 322,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002933868185102466,
+    "case": "stop/1/52",
+    "excursion": [
+      0.0023094394336506444,
+      0.006163145691215408,
+      0.00156560796618589
+    ]
+  },
+  {
+    "ticks": 324,
+    "overridden": 324,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00025165521604459003,
+    "case": "stop/1/54",
+    "excursion": [
+      0.0017690776155853162,
+      0.004954831849001899,
+      0.0017785044996048473
+    ]
+  },
+  {
+    "ticks": 326,
+    "overridden": 326,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00023382518146058788,
+    "case": "stop/1/56",
+    "excursion": [
+      0.0012182664697003903,
+      0.00434442242382777,
+      0.002459162148358564
+    ]
+  },
+  {
+    "ticks": 328,
+    "overridden": 328,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0013036602105999239,
+    "case": "stop/1/58",
+    "excursion": [
+      0.0031261071173396882,
+      0.013491888532462476,
+      0.010378538856305837
+    ]
+  },
+  {
+    "ticks": 330,
+    "overridden": 330,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0009014107460323497,
+    "case": "stop/1/60",
+    "excursion": [
+      0.002625951320008015,
+      0.011625700140462932,
+      0.008568162751856264
+    ]
+  },
+  {
+    "ticks": 448,
+    "overridden": 448,
+    "max_tilt": 0.02501477928021634,
+    "peak_torque": 12.041288867987458,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002443133969892764,
+    "case": "reverse/1/-1.0/3.96",
+    "reversed": 0.04422677320643133
+  },
+  {
+    "ticks": 456,
+    "overridden": 456,
+    "max_tilt": 0.02501477928021634,
+    "peak_torque": 12.041288867987458,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00017673493017121596,
+    "case": "reverse/1/-1.0/4.12",
+    "reversed": 0.04809537424518742
+  },
+  {
+    "ticks": 464,
+    "overridden": 464,
+    "max_tilt": 0.02501477928021634,
+    "peak_torque": 12.041288867987458,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00041691826261010603,
+    "case": "reverse/1/-1.0/4.28",
+    "reversed": 0.052161791777795626
+  },
+  {
+    "ticks": 472,
+    "overridden": 472,
+    "max_tilt": 0.02501477928021634,
+    "peak_torque": 12.041288867987458,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00021513552065441819,
+    "case": "reverse/1/-1.0/4.44",
+    "reversed": 0.046702920794056975
+  },
+  {
+    "ticks": 480,
+    "overridden": 480,
+    "max_tilt": 0.02501477928021634,
+    "peak_torque": 12.041288867987458,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002496437875133447,
+    "case": "reverse/1/-1.0/4.6",
+    "reversed": 0.04441079658566635
+  },
+  {
+    "ticks": 488,
+    "overridden": 488,
+    "max_tilt": 0.02501477928021634,
+    "peak_torque": 12.041288867987458,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00013463112789749806,
+    "case": "reverse/1/-1.0/4.76",
+    "reversed": 0.0507930122915663
+  },
+  {
+    "ticks": 496,
+    "overridden": 496,
+    "max_tilt": 0.02501477928021634,
+    "peak_torque": 12.041288867987458,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0005625835107802168,
+    "case": "reverse/1/-1.0/4.92",
+    "reversed": 0.05150087565265408
+  },
+  {
+    "ticks": 504,
+    "overridden": 504,
+    "max_tilt": 0.02501477928021634,
+    "peak_torque": 12.041288867987458,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00012178153740350708,
+    "case": "reverse/1/-1.0/5.08",
+    "reversed": 0.04721236530735054
+  },
+  {
+    "ticks": 448,
+    "overridden": 448,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00025122645891219965,
+    "case": "reverse/1/1.0/3.96",
+    "reversed": -0.04720931335973017
+  },
+  {
+    "ticks": 456,
+    "overridden": 456,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00020091442738170726,
+    "case": "reverse/1/1.0/4.12",
+    "reversed": -0.04823467320542506
+  },
+  {
+    "ticks": 464,
+    "overridden": 464,
+    "max_tilt": 0.01713786058015109,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0004695585695817129,
+    "case": "reverse/1/1.0/4.28",
+    "reversed": -0.0513341181434212
+  },
+  {
+    "ticks": 472,
+    "overridden": 472,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00017393054733068027,
+    "case": "reverse/1/1.0/4.44",
+    "reversed": -0.049918022777975926
+  },
+  {
+    "ticks": 480,
+    "overridden": 480,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 7.397508175949229e-05,
+    "case": "reverse/1/1.0/4.6",
+    "reversed": -0.048033084396728695
+  },
+  {
+    "ticks": 488,
+    "overridden": 488,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 5.029916139155724e-05,
+    "case": "reverse/1/1.0/4.76",
+    "reversed": -0.05281914196257786
+  },
+  {
+    "ticks": 496,
+    "overridden": 496,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00023214712374729582,
+    "case": "reverse/1/1.0/4.92",
+    "reversed": -0.053299857088371365
+  },
+  {
+    "ticks": 504,
+    "overridden": 504,
+    "max_tilt": 0.01598486639869116,
+    "peak_torque": 12.504436822586724,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 2.28928679737039e-05,
+    "case": "reverse/1/1.0/5.08",
+    "reversed": -0.049192005358747105
+  },
+  {
+    "ticks": 295,
+    "overridden": 240,
+    "max_tilt": 0.06361953905989075,
+    "peak_torque": 14.133893044084157,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8375284241696445,
+    "case": "exit/1/3.9",
+    "delta": [
+      1.1902498562319226,
+      -0.10040252214101651,
+      -0.059997019682240374
+    ]
+  },
+  {
+    "ticks": 303,
+    "overridden": 248,
+    "max_tilt": 0.059104191675768004,
+    "peak_torque": 14.362054092406707,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.838328508619747,
+    "case": "exit/1/4.06",
+    "delta": [
+      1.188430334582686,
+      -0.10717870767847151,
+      -0.056560329945622226
+    ]
+  },
+  {
+    "ticks": 311,
+    "overridden": 256,
+    "max_tilt": 0.060220279564931506,
+    "peak_torque": 14.278599283714335,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8384477808368314,
+    "case": "exit/1/4.22",
+    "delta": [
+      1.1859343902610764,
+      -0.12056154334483128,
+      -0.060582136762919396
+    ]
+  },
+  {
+    "ticks": 319,
+    "overridden": 264,
+    "max_tilt": 0.056220179209913665,
+    "peak_torque": 17.568613152478004,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8391391910304627,
+    "case": "exit/1/4.38",
+    "delta": [
+      1.1379682033280536,
+      -0.0298226115396807,
+      0.01926258400103583
+    ]
+  },
+  {
+    "ticks": 327,
+    "overridden": 272,
+    "max_tilt": 0.05536084669860172,
+    "peak_torque": 17.089814688846896,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8391016791737175,
+    "case": "exit/1/4.54",
+    "delta": [
+      1.1533169780326973,
+      -0.03422059540968918,
+      0.019746450443749123
+    ]
+  },
+  {
+    "ticks": 335,
+    "overridden": 280,
+    "max_tilt": 0.05653276661896146,
+    "peak_torque": 15.956708834234233,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8395078476395947,
+    "case": "exit/1/4.7",
+    "delta": [
+      1.1615610943864245,
+      -0.043825042285891805,
+      0.01616888307137078
+    ]
+  },
+  {
+    "ticks": 343,
+    "overridden": 288,
+    "max_tilt": 0.05587511208576765,
+    "peak_torque": 15.634407174154855,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8397583199865155,
+    "case": "exit/1/4.86",
+    "delta": [
+      1.1607640694506776,
+      -0.053954213843601204,
+      0.019085763973639844
+    ]
+  },
+  {
+    "ticks": 351,
+    "overridden": 296,
+    "max_tilt": 0.059278563721643945,
+    "peak_torque": 13.417279508446443,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8375092850117168,
+    "case": "exit/1/5.02",
+    "delta": [
+      1.1856873696865662,
+      -0.10573742749884535,
+      -0.07034732321292542
+    ]
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.00953633905327487,
+    "peak_torque": 13.020161009901205,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00016213458342999082,
+    "case": "latency/2/-1.0/0",
+    "tracked": -0.050562278679575766
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.01018581060197394,
+    "peak_torque": 13.004403026121139,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00015583346607422392,
+    "case": "latency/2/-1.0/5",
+    "tracked": -0.050615503951321965
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.010810118377115027,
+    "peak_torque": 12.926444658000678,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00020188095003747372,
+    "case": "latency/2/-1.0/10",
+    "tracked": -0.05072275184685065
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.011105407974167735,
+    "peak_torque": 13.56296526919467,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00022333526034420687,
+    "case": "latency/2/-1.0/15",
+    "tracked": -0.050736578858883385
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.01097588757892092,
+    "peak_torque": 13.880628010640109,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00023704736967609886,
+    "case": "latency/2/-1.0/19",
+    "tracked": -0.05074891487566922
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.02883125848379472,
+    "peak_torque": 13.024596240567558,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 9.821780951225974e-05,
+    "case": "latency/2/1.0/0",
+    "tracked": 0.0508656736692898
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.02803597001950558,
+    "peak_torque": 13.007734029320506,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 8.183360055448541e-05,
+    "case": "latency/2/1.0/5",
+    "tracked": 0.051033430338995996
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.028017261156501987,
+    "peak_torque": 12.9877720571632,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 5.0023507065660556e-05,
+    "case": "latency/2/1.0/10",
+    "tracked": 0.05108663630317183
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.027744597208267777,
+    "peak_torque": 13.318698578855651,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 6.620481189145709e-05,
+    "case": "latency/2/1.0/15",
+    "tracked": 0.050854261498528654
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.028517647647864183,
+    "peak_torque": 13.545541847702548,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 5.934082565957548e-05,
+    "case": "latency/2/1.0/19",
+    "tracked": 0.05092077949708022
+  },
+  {
+    "ticks": 270,
+    "overridden": 270,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0006436365041191448,
+    "case": "stop/2/0",
+    "excursion": [
+      0.0010782197723471487,
+      0.004632448266710072,
+      0.003913088145688387
+    ]
+  },
+  {
+    "ticks": 272,
+    "overridden": 272,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002802511322991513,
+    "case": "stop/2/2",
+    "excursion": [
+      0.0010313896854303138,
+      0.004540746644323178,
+      0.004729419303394794
+    ]
+  },
+  {
+    "ticks": 274,
+    "overridden": 274,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0009281862995390805,
+    "case": "stop/2/4",
+    "excursion": [
+      0.0009191092879462576,
+      0.00456021513894672,
+      0.005644428660035422
+    ]
+  },
+  {
+    "ticks": 276,
+    "overridden": 276,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0012803071745790516,
+    "case": "stop/2/6",
+    "excursion": [
+      0.0007677254642733673,
+      0.004622178900387379,
+      0.006386401397926705
+    ]
+  },
+  {
+    "ticks": 278,
+    "overridden": 278,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0012935384877614323,
+    "case": "stop/2/8",
+    "excursion": [
+      0.000639700964379621,
+      0.004779867281481616,
+      0.006844154053629314
+    ]
+  },
+  {
+    "ticks": 280,
+    "overridden": 280,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0010862847463178511,
+    "case": "stop/2/10",
+    "excursion": [
+      0.0009375980258295501,
+      0.005260199948624416,
+      0.007128902239671775
+    ]
+  },
+  {
+    "ticks": 282,
+    "overridden": 282,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0007413105194282486,
+    "case": "stop/2/12",
+    "excursion": [
+      0.0012256109987500501,
+      0.006042349136993167,
+      0.0070563274626685435
+    ]
+  },
+  {
+    "ticks": 284,
+    "overridden": 284,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003041906074167956,
+    "case": "stop/2/14",
+    "excursion": [
+      0.0012611243105545204,
+      0.006361533496561086,
+      0.004742535639910533
+    ]
+  },
+  {
+    "ticks": 286,
+    "overridden": 286,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 9.886622445086969e-05,
+    "case": "stop/2/16",
+    "excursion": [
+      0.0011303813931515428,
+      0.00555372315702698,
+      0.0029289780575672275
+    ]
+  },
+  {
+    "ticks": 288,
+    "overridden": 288,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003563743398597519,
+    "case": "stop/2/18",
+    "excursion": [
+      0.0009888594768632344,
+      0.004172275101113166,
+      0.0015572402857665923
+    ]
+  },
+  {
+    "ticks": 290,
+    "overridden": 290,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0004477920685645918,
+    "case": "stop/2/20",
+    "excursion": [
+      0.0008574812489103275,
+      0.002620238019784192,
+      0.0008444860013679945
+    ]
+  },
+  {
+    "ticks": 292,
+    "overridden": 292,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00038878937001051957,
+    "case": "stop/2/22",
+    "excursion": [
+      0.0007409161891128894,
+      0.0022342952188406477,
+      0.0010051699673546965
+    ]
+  },
+  {
+    "ticks": 294,
+    "overridden": 294,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002452622322644741,
+    "case": "stop/2/24",
+    "excursion": [
+      0.0006406193364300053,
+      0.00320018222790278,
+      0.001775203106859996
+    ]
+  },
+  {
+    "ticks": 296,
+    "overridden": 296,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 6.757310556837938e-05,
+    "case": "stop/2/26",
+    "excursion": [
+      0.0005585628994655315,
+      0.003572085422905129,
+      0.0029715508569770066
+    ]
+  },
+  {
+    "ticks": 298,
+    "overridden": 298,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003509098241617666,
+    "case": "stop/2/28",
+    "excursion": [
+      0.002209612598659242,
+      0.004296170460532928,
+      0.004938152168980303
+    ]
+  },
+  {
+    "ticks": 300,
+    "overridden": 300,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0006262482404928284,
+    "case": "stop/2/30",
+    "excursion": [
+      0.0022218543858232476,
+      0.00406400879753979,
+      0.00510503522460623
+    ]
+  },
+  {
+    "ticks": 302,
+    "overridden": 302,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0007938416225452959,
+    "case": "stop/2/32",
+    "excursion": [
+      0.0021792337866349334,
+      0.004023861459519027,
+      0.005175067299293679
+    ]
+  },
+  {
+    "ticks": 304,
+    "overridden": 304,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0007116586882014753,
+    "case": "stop/2/34",
+    "excursion": [
+      0.002056858888356193,
+      0.004138121665257596,
+      0.005110437309559596
+    ]
+  },
+  {
+    "ticks": 306,
+    "overridden": 306,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00044929493768642415,
+    "case": "stop/2/36",
+    "excursion": [
+      0.0018464093944604585,
+      0.004267210899367036,
+      0.00481377780405598
+    ]
+  },
+  {
+    "ticks": 308,
+    "overridden": 308,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000249191770019292,
+    "case": "stop/2/38",
+    "excursion": [
+      0.001556443134395185,
+      0.0045015877504515755,
+      0.004140787515444971
+    ]
+  },
+  {
+    "ticks": 310,
+    "overridden": 310,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00038553123147298335,
+    "case": "stop/2/40",
+    "excursion": [
+      0.0015858317411106097,
+      0.0048811213860141854,
+      0.0031245121333247083
+    ]
+  },
+  {
+    "ticks": 312,
+    "overridden": 312,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0005395325466224608,
+    "case": "stop/2/42",
+    "excursion": [
+      0.001864312849635703,
+      0.0054996556323725805,
+      0.001893650981062256
+    ]
+  },
+  {
+    "ticks": 314,
+    "overridden": 314,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0005914612502737695,
+    "case": "stop/2/44",
+    "excursion": [
+      0.002255285141567158,
+      0.006130101697917995,
+      0.001955688240658615
+    ]
+  },
+  {
+    "ticks": 316,
+    "overridden": 316,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0005218663407426688,
+    "case": "stop/2/46",
+    "excursion": [
+      0.0025350379152200473,
+      0.005525222170267609,
+      0.0019198821615384887
+    ]
+  },
+  {
+    "ticks": 318,
+    "overridden": 318,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00037067955166874726,
+    "case": "stop/2/48",
+    "excursion": [
+      0.002596430933806335,
+      0.004015610390693935,
+      0.0033272913155617256
+    ]
+  },
+  {
+    "ticks": 320,
+    "overridden": 320,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00020175530879178746,
+    "case": "stop/2/50",
+    "excursion": [
+      0.002452642926998455,
+      0.002372401061290083,
+      0.0037495461922017748
+    ]
+  },
+  {
+    "ticks": 322,
+    "overridden": 322,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00011043021608617739,
+    "case": "stop/2/52",
+    "excursion": [
+      0.002104614943799655,
+      0.00181062041191808,
+      0.0032403062627135715
+    ]
+  },
+  {
+    "ticks": 324,
+    "overridden": 324,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00014283012758637553,
+    "case": "stop/2/54",
+    "excursion": [
+      0.0016023579160635,
+      0.0026703904658296205,
+      0.0023441643495891173
+    ]
+  },
+  {
+    "ticks": 326,
+    "overridden": 326,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0001623567946872,
+    "case": "stop/2/56",
+    "excursion": [
+      0.0010456092355469902,
+      0.002859735559897108,
+      0.0025801018470475723
+    ]
+  },
+  {
+    "ticks": 328,
+    "overridden": 328,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0013421156811103704,
+    "case": "stop/2/58",
+    "excursion": [
+      0.0004654125957714101,
+      0.0044146624285893755,
+      0.00332770575213831
+    ]
+  },
+  {
+    "ticks": 330,
+    "overridden": 330,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008448665537332218,
+    "case": "stop/2/60",
+    "excursion": [
+      0.0007912110164224243,
+      0.0039023740433621963,
+      0.0034057853074086486
+    ]
+  },
+  {
+    "ticks": 448,
+    "overridden": 448,
+    "max_tilt": 0.011185660366791094,
+    "peak_torque": 12.411393860045166,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 2.0409680791141245e-05,
+    "case": "reverse/2/-1.0/3.96",
+    "reversed": 0.04982726757417968
+  },
+  {
+    "ticks": 456,
+    "overridden": 456,
+    "max_tilt": 0.011185660366791094,
+    "peak_torque": 12.411393860045166,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 4.172287687469423e-05,
+    "case": "reverse/2/-1.0/4.12",
+    "reversed": 0.05169982250893199
+  },
+  {
+    "ticks": 464,
+    "overridden": 464,
+    "max_tilt": 0.011185660366791094,
+    "peak_torque": 12.411393860045166,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00046507540436067934,
+    "case": "reverse/2/-1.0/4.28",
+    "reversed": 0.0516607467399756
+  },
+  {
+    "ticks": 472,
+    "overridden": 472,
+    "max_tilt": 0.00967370371232772,
+    "peak_torque": 12.411393860045166,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002439673778098677,
+    "case": "reverse/2/-1.0/4.44",
+    "reversed": 0.05235367759906226
+  },
+  {
+    "ticks": 480,
+    "overridden": 480,
+    "max_tilt": 0.00967370371232772,
+    "peak_torque": 12.411393860045166,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 5.7507905096518665e-05,
+    "case": "reverse/2/-1.0/4.6",
+    "reversed": 0.05110743388407156
+  },
+  {
+    "ticks": 488,
+    "overridden": 488,
+    "max_tilt": 0.00967370371232772,
+    "peak_torque": 12.411393860045166,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00016562590661007483,
+    "case": "reverse/2/-1.0/4.76",
+    "reversed": 0.050585432702586496
+  },
+  {
+    "ticks": 496,
+    "overridden": 496,
+    "max_tilt": 0.00967370371232772,
+    "peak_torque": 12.411393860045166,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 5.741244824221471e-05,
+    "case": "reverse/2/-1.0/4.92",
+    "reversed": 0.050814888141669644
+  },
+  {
+    "ticks": 504,
+    "overridden": 504,
+    "max_tilt": 0.011948001244490879,
+    "peak_torque": 12.411393860045166,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 2.4496848368282075e-05,
+    "case": "reverse/2/-1.0/5.08",
+    "reversed": 0.04998576470102314
+  },
+  {
+    "ticks": 448,
+    "overridden": 448,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 9.393690083547683e-05,
+    "case": "reverse/2/1.0/3.96",
+    "reversed": -0.05147594368070417
+  },
+  {
+    "ticks": 456,
+    "overridden": 456,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00016637777546722534,
+    "case": "reverse/2/1.0/4.12",
+    "reversed": -0.05174604250429564
+  },
+  {
+    "ticks": 464,
+    "overridden": 464,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 9.834471591999533e-05,
+    "case": "reverse/2/1.0/4.28",
+    "reversed": -0.0521902112552126
+  },
+  {
+    "ticks": 472,
+    "overridden": 472,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 8.31883849544014e-05,
+    "case": "reverse/2/1.0/4.44",
+    "reversed": -0.05215513840844291
+  },
+  {
+    "ticks": 480,
+    "overridden": 480,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 6.744485949804001e-05,
+    "case": "reverse/2/1.0/4.6",
+    "reversed": -0.05112225078020725
+  },
+  {
+    "ticks": 488,
+    "overridden": 488,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 7.407202210973091e-05,
+    "case": "reverse/2/1.0/4.76",
+    "reversed": -0.051572551596163016
+  },
+  {
+    "ticks": 496,
+    "overridden": 496,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00036331381851424215,
+    "case": "reverse/2/1.0/4.92",
+    "reversed": -0.05179063844298599
+  },
+  {
+    "ticks": 504,
+    "overridden": 504,
+    "max_tilt": 0.028754804829395544,
+    "peak_torque": 12.448816248513577,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00017984626489783972,
+    "case": "reverse/2/1.0/5.08",
+    "reversed": -0.05201052939601392
+  },
+  {
+    "ticks": 295,
+    "overridden": 240,
+    "max_tilt": 0.0776674140462781,
+    "peak_torque": 14.638254036493077,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8388937047962037,
+    "case": "exit/2/3.9",
+    "delta": [
+      1.1722929845265284,
+      -0.06933202276545128,
+      -0.006559831204093647
+    ]
+  },
+  {
+    "ticks": 303,
+    "overridden": 248,
+    "max_tilt": 0.07133119732932144,
+    "peak_torque": 14.569785483814522,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8392352022069897,
+    "case": "exit/2/4.06",
+    "delta": [
+      1.1758750027889686,
+      -0.07562738753594603,
+      -0.007973781996247736
+    ]
+  },
+  {
+    "ticks": 311,
+    "overridden": 256,
+    "max_tilt": 0.07209060108954168,
+    "peak_torque": 15.153736277657615,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8389864660042046,
+    "case": "exit/2/4.22",
+    "delta": [
+      1.1752372974684462,
+      -0.08750797353833993,
+      -0.02303385895262594
+    ]
+  },
+  {
+    "ticks": 319,
+    "overridden": 264,
+    "max_tilt": 0.04966682588574339,
+    "peak_torque": 13.036992854769082,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.840079436592266,
+    "case": "exit/2/4.38",
+    "delta": [
+      1.1480171946546538,
+      -0.052525028899261306,
+      0.0029842176519763453
+    ]
+  },
+  {
+    "ticks": 327,
+    "overridden": 272,
+    "max_tilt": 0.05097251418127585,
+    "peak_torque": 13.830438182407349,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.839468017360753,
+    "case": "exit/2/4.54",
+    "delta": [
+      1.1649523014836507,
+      -0.07421543656247075,
+      -0.015861510842811344
+    ]
+  },
+  {
+    "ticks": 335,
+    "overridden": 280,
+    "max_tilt": 0.05213274598443816,
+    "peak_torque": 13.537740190011789,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8396388158143744,
+    "case": "exit/2/4.7",
+    "delta": [
+      1.1720115408058245,
+      -0.07533839889897119,
+      -0.018790757249171147
+    ]
+  },
+  {
+    "ticks": 343,
+    "overridden": 288,
+    "max_tilt": 0.049873436417571575,
+    "peak_torque": 13.59218195947649,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8395827033859361,
+    "case": "exit/2/4.86",
+    "delta": [
+      1.1709258504382913,
+      -0.08838400706763824,
+      -0.02564542810693235
+    ]
+  },
+  {
+    "ticks": 351,
+    "overridden": 296,
+    "max_tilt": 0.06807219318742262,
+    "peak_torque": 14.743332416149219,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.8390167530867434,
+    "case": "exit/2/5.02",
+    "delta": [
+      1.162323784156378,
+      -0.07683280145903183,
+      -0.00948427143906802
+    ]
+  },
+  {
+    "ticks": 578,
+    "overridden": 578,
+    "max_tilt": 0.03774628499062169,
+    "peak_torque": 24.980556601509985,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003611669273343119,
+    "case": "mixed/0"
+  },
+  {
+    "ticks": 456,
+    "overridden": 456,
+    "max_tilt": 0.061435909185789096,
+    "peak_torque": 17.355744822382757,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000663624868394338,
+    "case": "mixed/1"
+  },
+  {
+    "ticks": 675,
+    "overridden": 675,
+    "max_tilt": 0.028618590982872377,
+    "peak_torque": 12.182222967685211,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 9.534559018530288e-05,
+    "case": "mixed/2"
+  },
+  {
+    "ticks": 740,
+    "overridden": 740,
+    "max_tilt": 0.07452152460830909,
+    "peak_torque": 15.201726204247521,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00046969982259437,
+    "case": "mixed/3"
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.045514983359954325,
+    "peak_torque": 18.13935257355787,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002276203381511196,
+    "case": "mixed/4"
+  },
+  {
+    "ticks": 577,
+    "overridden": 577,
+    "max_tilt": 0.04736169871174656,
+    "peak_torque": 12.49375631874779,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000173329854705848,
+    "case": "mixed/5"
+  },
+  {
+    "ticks": 563,
+    "overridden": 515,
+    "max_tilt": 0.03765706615261086,
+    "peak_torque": 12.478770094407368,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003464845333999185,
+    "case": "mixed/6"
+  },
+  {
+    "ticks": 445,
+    "overridden": 445,
+    "max_tilt": 0.03167816371786925,
+    "peak_torque": 17.499364124436298,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.004870066718292602,
+    "case": "mixed/7"
+  },
+  {
+    "ticks": 591,
+    "overridden": 591,
+    "max_tilt": 0.05500625929568861,
+    "peak_torque": 24.980556601509985,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002551430794084411,
+    "case": "mixed/8"
+  },
+  {
+    "ticks": 506,
+    "overridden": 506,
+    "max_tilt": 0.023928759089587522,
+    "peak_torque": 12.49375631874779,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0010386198114830823,
+    "case": "mixed/9"
+  },
+  {
+    "ticks": 545,
+    "overridden": 493,
+    "max_tilt": 0.04866778278078904,
+    "peak_torque": 18.911434676745003,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0004529921592270474,
+    "case": "mixed/10"
+  },
+  {
+    "ticks": 552,
+    "overridden": 507,
+    "max_tilt": 0.024449125282859828,
+    "peak_torque": 12.943569504784046,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0009916392219973293,
+    "case": "mixed/11"
+  },
+  {
+    "ticks": 520,
+    "overridden": 520,
+    "max_tilt": 0.04893575803850418,
+    "peak_torque": 19.11225269360142,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0013943594318661194,
+    "case": "mixed/12"
+  },
+  {
+    "ticks": 554,
+    "overridden": 452,
+    "max_tilt": 0.024942768157234764,
+    "peak_torque": 12.483745707573744,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0011227878952280185,
+    "case": "mixed/13"
+  },
+  {
+    "ticks": 500,
+    "overridden": 500,
+    "max_tilt": 0.037243266532278524,
+    "peak_torque": 11.937065785521039,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0006103054334413763,
+    "case": "mixed/14"
+  },
+  {
+    "ticks": 521,
+    "overridden": 521,
+    "max_tilt": 0.033705436109192397,
+    "peak_torque": 13.161666658408706,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002970715105023305,
+    "case": "mixed/15"
+  },
+  {
+    "ticks": 409,
+    "overridden": 409,
+    "max_tilt": 0.02888972674549213,
+    "peak_torque": 11.600209465713856,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00012981275047095853,
+    "case": "mixed/16"
+  },
+  {
+    "ticks": 647,
+    "overridden": 647,
+    "max_tilt": 0.07030988856231067,
+    "peak_torque": 15.73785057293941,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.002402238447808678,
+    "case": "mixed/17"
+  },
+  {
+    "ticks": 537,
+    "overridden": 537,
+    "max_tilt": 0.06495964753819436,
+    "peak_torque": 13.609815257604948,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000426734051530045,
+    "case": "mixed/18"
+  },
+  {
+    "ticks": 659,
+    "overridden": 562,
+    "max_tilt": 0.02757641860177362,
+    "peak_torque": 12.513460147419508,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0004950534341502475,
+    "case": "mixed/19"
+  },
+  {
+    "ticks": 345,
+    "overridden": 345,
+    "max_tilt": 0.022973608553098337,
+    "peak_torque": 12.884418280633387,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000501104564613225,
+    "case": "mixed/20"
+  },
+  {
+    "ticks": 660,
+    "overridden": 660,
+    "max_tilt": 0.06305270636948217,
+    "peak_torque": 24.980556601509985,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00018671429078005744,
+    "case": "mixed/21"
+  },
+  {
+    "ticks": 628,
+    "overridden": 628,
+    "max_tilt": 0.02716831030115979,
+    "peak_torque": 12.49375631874779,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0006545345362433421,
+    "case": "mixed/22"
+  },
+  {
+    "ticks": 540,
+    "overridden": 540,
+    "max_tilt": 0.042534460871832415,
+    "peak_torque": 12.303150319987976,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0013220764596647645,
+    "case": "mixed/23"
+  },
+  {
+    "ticks": 606,
+    "overridden": 606,
+    "max_tilt": 0.07763334366047135,
+    "peak_torque": 13.3334923379065,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0014340753302339619,
+    "case": "mixed/24"
+  },
+  {
+    "ticks": 472,
+    "overridden": 472,
+    "max_tilt": 0.04770963230939702,
+    "peak_torque": 13.537609258880872,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008893105614577076,
+    "case": "mixed/25"
+  },
+  {
+    "ticks": 308,
+    "overridden": 308,
+    "max_tilt": 0.06846668646630574,
+    "peak_torque": 16.10844706661342,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0041047282111740385,
+    "case": "mixed/26"
+  },
+  {
+    "ticks": 592,
+    "overridden": 592,
+    "max_tilt": 0.04944030853920854,
+    "peak_torque": 24.980556601509985,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00016248999618669751,
+    "case": "mixed/27"
+  },
+  {
+    "ticks": 713,
+    "overridden": 601,
+    "max_tilt": 0.01411204300135844,
+    "peak_torque": 12.378669149481578,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00023529681566758232,
+    "case": "mixed/28"
+  },
+  {
+    "ticks": 683,
+    "overridden": 683,
+    "max_tilt": 0.05211025850907719,
+    "peak_torque": 12.644275764794067,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.001160473025733059,
+    "case": "mixed/29"
+  },
+  {
+    "ticks": 593,
+    "overridden": 593,
+    "max_tilt": 0.026390389843744554,
+    "peak_torque": 12.558853990536255,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 5.367639324383591e-05,
+    "case": "mixed/30"
+  },
+  {
+    "ticks": 592,
+    "overridden": 592,
+    "max_tilt": 0.04399833881769621,
+    "peak_torque": 13.675613494322892,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0017068900292432864,
+    "case": "mixed/31"
+  },
+  {
+    "ticks": 600,
+    "overridden": 552,
+    "max_tilt": 0.02569740133009185,
+    "peak_torque": 12.379239392367376,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0004450779137752697,
+    "case": "mixed/32"
+  },
+  {
+    "ticks": 586,
+    "overridden": 586,
+    "max_tilt": 0.026375121757717918,
+    "peak_torque": 12.647599450108945,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00017028855758371628,
+    "case": "mixed/33"
+  },
+  {
+    "ticks": 423,
+    "overridden": 423,
+    "max_tilt": 0.024363326936098644,
+    "peak_torque": 12.237763266267315,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0007486821919567238,
+    "case": "mixed/34"
+  },
+  {
+    "ticks": 499,
+    "overridden": 499,
+    "max_tilt": 0.050238879465997616,
+    "peak_torque": 12.49375631874779,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000433726281721071,
+    "case": "mixed/35"
+  },
+  {
+    "ticks": 544,
+    "overridden": 544,
+    "max_tilt": 0.057381285382477915,
+    "peak_torque": 14.457481593547184,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0024943173367279383,
+    "case": "mixed/36"
+  },
+  {
+    "ticks": 615,
+    "overridden": 615,
+    "max_tilt": 0.04278469832001748,
+    "peak_torque": 13.55582025285585,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00033214843814579487,
+    "case": "mixed/37"
+  },
+  {
+    "ticks": 478,
+    "overridden": 478,
+    "max_tilt": 0.05377928536016694,
+    "peak_torque": 19.69906609248141,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008767384118644628,
+    "case": "mixed/38"
+  },
+  {
+    "ticks": 577,
+    "overridden": 577,
+    "max_tilt": 0.04712084012555587,
+    "peak_torque": 11.519897675066273,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00021781934480792482,
+    "case": "mixed/39"
+  },
+  {
+    "ticks": 514,
+    "overridden": 514,
+    "max_tilt": 0.05039175332844716,
+    "peak_torque": 12.182222967685211,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0019410462985104,
+    "case": "mixed/40"
+  },
+  {
+    "ticks": 560,
+    "overridden": 560,
+    "max_tilt": 0.07685353689322552,
+    "peak_torque": 12.644275764794067,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0009575792190186244,
+    "case": "mixed/41"
+  },
+  {
+    "ticks": 496,
+    "overridden": 496,
+    "max_tilt": 0.05502768890399929,
+    "peak_torque": 13.645805375175371,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.001239155317732371,
+    "case": "mixed/42"
+  },
+  {
+    "ticks": 362,
+    "overridden": 362,
+    "max_tilt": 0.013922279483932732,
+    "peak_torque": 12.727059187077035,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002625681249883491,
+    "case": "mixed/43"
+  },
+  {
+    "ticks": 483,
+    "overridden": 483,
+    "max_tilt": 0.045102250912185546,
+    "peak_torque": 12.644275764794067,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0002647995257504839,
+    "case": "mixed/44"
+  },
+  {
+    "ticks": 543,
+    "overridden": 543,
+    "max_tilt": 0.033863076399548796,
+    "peak_torque": 12.182222967685211,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008159119088721158,
+    "case": "mixed/45"
+  },
+  {
+    "ticks": 601,
+    "overridden": 601,
+    "max_tilt": 0.030911722626128367,
+    "peak_torque": 12.558853990536255,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0006968266316909802,
+    "case": "mixed/46"
+  },
+  {
+    "ticks": 553,
+    "overridden": 553,
+    "max_tilt": 0.045732407202362775,
+    "peak_torque": 12.558853990536255,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0010406207668840865,
+    "case": "mixed/47"
+  },
+  {
+    "ticks": 581,
+    "overridden": 581,
+    "max_tilt": 0.029526644590408425,
+    "peak_torque": 12.644275764794067,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0009363762840936616,
+    "case": "mixed/48"
+  },
+  {
+    "ticks": 553,
+    "overridden": 553,
+    "max_tilt": 0.022154065080720656,
+    "peak_torque": 12.644275764794067,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000970005496484048,
+    "case": "mixed/49"
+  },
+  {
+    "ticks": 634,
+    "overridden": 634,
+    "max_tilt": 0.03788870545060717,
+    "peak_torque": 12.380173883330421,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000512593021938943,
+    "case": "mixed/50"
+  },
+  {
+    "ticks": 633,
+    "overridden": 633,
+    "max_tilt": 0.03499864761860161,
+    "peak_torque": 12.635813340365257,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00024326125778025075,
+    "case": "mixed/51"
+  },
+  {
+    "ticks": 522,
+    "overridden": 522,
+    "max_tilt": 0.01580777607008448,
+    "peak_torque": 12.380173883330421,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00011238710202363134,
+    "case": "mixed/52"
+  },
+  {
+    "ticks": 596,
+    "overridden": 596,
+    "max_tilt": 0.02647462453956157,
+    "peak_torque": 12.536624545122098,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003922518764656418,
+    "case": "mixed/53"
+  },
+  {
+    "ticks": 510,
+    "overridden": 510,
+    "max_tilt": 0.03253638932768167,
+    "peak_torque": 13.365116445871415,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.004139045545313743,
+    "case": "mixed/54"
+  },
+  {
+    "ticks": 572,
+    "overridden": 572,
+    "max_tilt": 0.08024794216594366,
+    "peak_torque": 22.397192826780376,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00014732323376170003,
+    "case": "mixed/55"
+  },
+  {
+    "ticks": 624,
+    "overridden": 607,
+    "max_tilt": 0.046571201569622064,
+    "peak_torque": 20.78691933775588,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00038933187072219707,
+    "case": "mixed/56"
+  },
+  {
+    "ticks": 690,
+    "overridden": 690,
+    "max_tilt": 0.03682998454472416,
+    "peak_torque": 12.65472895802088,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00041734261423115256,
+    "case": "mixed/57"
+  },
+  {
+    "ticks": 522,
+    "overridden": 433,
+    "max_tilt": 0.049099894365974436,
+    "peak_torque": 13.410023070262591,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0006926203122627814,
+    "case": "mixed/58"
+  },
+  {
+    "ticks": 726,
+    "overridden": 726,
+    "max_tilt": 0.035758985416573026,
+    "peak_torque": 12.020662882047013,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003826320699208289,
+    "case": "mixed/59"
+  },
+  {
+    "ticks": 791,
+    "overridden": 791,
+    "max_tilt": 0.03749433357998267,
+    "peak_torque": 12.380173883330421,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0011498354966779016,
+    "case": "mixed/60"
+  },
+  {
+    "ticks": 684,
+    "overridden": 684,
+    "max_tilt": 0.03991852930377542,
+    "peak_torque": 17.888439177317522,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0010179395522889874,
+    "case": "mixed/61"
+  },
+  {
+    "ticks": 564,
+    "overridden": 564,
+    "max_tilt": 0.04029622465399912,
+    "peak_torque": 12.380173883330421,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0011209592535686098,
+    "case": "mixed/62"
+  },
+  {
+    "ticks": 562,
+    "overridden": 562,
+    "max_tilt": 0.019030435916483405,
+    "peak_torque": 12.69016543816703,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0004000511871137664,
+    "case": "mixed/63"
+  },
+  {
+    "ticks": 579,
+    "overridden": 579,
+    "max_tilt": 0.03774628499062169,
+    "peak_torque": 24.980556601509985,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00023970493466773604,
+    "case": "mixed/64"
+  },
+  {
+    "ticks": 568,
+    "overridden": 568,
+    "max_tilt": 0.0171905378876043,
+    "peak_torque": 12.663562209562043,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0010328254284158978,
+    "case": "mixed/65"
+  },
+  {
+    "ticks": 522,
+    "overridden": 522,
+    "max_tilt": 0.010614804555777317,
+    "peak_torque": 12.68781500303022,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00022544007130803617,
+    "case": "mixed/66"
+  },
+  {
+    "ticks": 548,
+    "overridden": 548,
+    "max_tilt": 0.037556700830785474,
+    "peak_torque": 12.558853990536255,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008776077029170225,
+    "case": "mixed/67"
+  },
+  {
+    "ticks": 542,
+    "overridden": 542,
+    "max_tilt": 0.036667473975875074,
+    "peak_torque": 11.853984262843301,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0013293313464197841,
+    "case": "mixed/68"
+  },
+  {
+    "ticks": 590,
+    "overridden": 590,
+    "max_tilt": 0.043425759896759446,
+    "peak_torque": 12.558853990536255,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.002492401821974675,
+    "case": "mixed/69"
+  },
+  {
+    "ticks": 595,
+    "overridden": 595,
+    "max_tilt": 0.07395964838675068,
+    "peak_torque": 29.758637847026506,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.002323011089681196,
+    "case": "mixed/70"
+  },
+  {
+    "ticks": 539,
+    "overridden": 539,
+    "max_tilt": 0.039072983103496585,
+    "peak_torque": 24.980556601509985,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0005022471909509557,
+    "case": "mixed/71"
+  },
+  {
+    "ticks": 508,
+    "overridden": 508,
+    "max_tilt": 0.03080949317514711,
+    "peak_torque": 12.644275764794067,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0012663778880880993,
+    "case": "mixed/72"
+  },
+  {
+    "ticks": 613,
+    "overridden": 613,
+    "max_tilt": 0.027493171483879923,
+    "peak_torque": 13.5254719035982,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0004709411826073155,
+    "case": "mixed/73"
+  },
+  {
+    "ticks": 490,
+    "overridden": 490,
+    "max_tilt": 0.04182582711459934,
+    "peak_torque": 12.380173883330421,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0028336005771707074,
+    "case": "mixed/74"
+  },
+  {
+    "ticks": 459,
+    "overridden": 459,
+    "max_tilt": 0.06184375284007667,
+    "peak_torque": 12.49375631874779,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.001076654891251915,
+    "case": "mixed/75"
+  },
+  {
+    "ticks": 698,
+    "overridden": 698,
+    "max_tilt": 0.054542527743715014,
+    "peak_torque": 14.94136387690641,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 7.903310550247243e-05,
+    "case": "mixed/76"
+  },
+  {
+    "ticks": 591,
+    "overridden": 591,
+    "max_tilt": 0.034064116593364745,
+    "peak_torque": 12.644275764794067,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003996717251552965,
+    "case": "mixed/77"
+  },
+  {
+    "ticks": 579,
+    "overridden": 579,
+    "max_tilt": 0.02240733279595559,
+    "peak_torque": 13.144439180695166,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 5.3485915986300664e-05,
+    "case": "mixed/78"
+  },
+  {
+    "ticks": 537,
+    "overridden": 478,
+    "max_tilt": 0.01904709284485697,
+    "peak_torque": 12.668316320063823,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 5.291197972337651e-05,
+    "case": "mixed/79"
+  },
+  {
+    "ticks": 685,
+    "overridden": 619,
+    "max_tilt": 0.02120136189555681,
+    "peak_torque": 12.225879055621666,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0012376810384938093,
+    "case": "mixed/80"
+  },
+  {
+    "ticks": 608,
+    "overridden": 559,
+    "max_tilt": 0.046066394734749584,
+    "peak_torque": 19.240858469745703,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.004676626033074068,
+    "case": "mixed/81"
+  },
+  {
+    "ticks": 657,
+    "overridden": 657,
+    "max_tilt": 0.04021969443903509,
+    "peak_torque": 12.644275764794067,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0003191614957534907,
+    "case": "mixed/82"
+  },
+  {
+    "ticks": 553,
+    "overridden": 553,
+    "max_tilt": 0.038782456769093886,
+    "peak_torque": 12.182222967685211,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008772710761359865,
+    "case": "mixed/83"
+  },
+  {
+    "ticks": 600,
+    "overridden": 600,
+    "max_tilt": 0.03753141195292238,
+    "peak_torque": 23.61163556429225,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0004725285400814684,
+    "case": "mixed/84"
+  },
+  {
+    "ticks": 538,
+    "overridden": 538,
+    "max_tilt": 0.013789336329376269,
+    "peak_torque": 12.49375631874779,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0005579791805266712,
+    "case": "mixed/85"
+  },
+  {
+    "ticks": 637,
+    "overridden": 637,
+    "max_tilt": 0.025261866490056878,
+    "peak_torque": 12.558853990536255,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0006279358955685642,
+    "case": "mixed/86"
+  },
+  {
+    "ticks": 558,
+    "overridden": 558,
+    "max_tilt": 0.034756092285733876,
+    "peak_torque": 12.380173883330421,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008976228122951173,
+    "case": "mixed/87"
+  },
+  {
+    "ticks": 443,
+    "overridden": 443,
+    "max_tilt": 0.05496880807543277,
+    "peak_torque": 12.49375631874779,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0014269763823273722,
+    "case": "mixed/88"
+  },
+  {
+    "ticks": 607,
+    "overridden": 607,
+    "max_tilt": 0.05745516078579912,
+    "peak_torque": 24.980556601509985,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 6.664663755174112e-05,
+    "case": "mixed/89"
+  },
+  {
+    "ticks": 483,
+    "overridden": 483,
+    "max_tilt": 0.028653656343103122,
+    "peak_torque": 12.468696463522585,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0001889614747853285,
+    "case": "mixed/90"
+  },
+  {
+    "ticks": 584,
+    "overridden": 584,
+    "max_tilt": 0.03508017828109202,
+    "peak_torque": 12.453677793349039,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0017986815917703353,
+    "case": "mixed/91"
+  },
+  {
+    "ticks": 443,
+    "overridden": 443,
+    "max_tilt": 0.02719545306798352,
+    "peak_torque": 12.485860828989024,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0014424654142288064,
+    "case": "mixed/92"
+  },
+  {
+    "ticks": 740,
+    "overridden": 740,
+    "max_tilt": 0.0365591619244552,
+    "peak_torque": 11.967712143405407,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0005447594770636028,
+    "case": "mixed/93"
+  },
+  {
+    "ticks": 645,
+    "overridden": 645,
+    "max_tilt": 0.04815824749434848,
+    "peak_torque": 24.980556601509985,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00044667980230070874,
+    "case": "mixed/94"
+  },
+  {
+    "ticks": 646,
+    "overridden": 553,
+    "max_tilt": 0.07248187182968381,
+    "peak_torque": 14.318964927944531,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008598692017536186,
+    "case": "mixed/95"
+  },
+  {
+    "ticks": 530,
+    "overridden": 530,
+    "max_tilt": 0.019186604410515364,
+    "peak_torque": 12.558853990536255,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00042533462360523904,
+    "case": "mixed/96"
+  },
+  {
+    "ticks": 554,
+    "overridden": 554,
+    "max_tilt": 0.03537931666407452,
+    "peak_torque": 12.010138478341668,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00018885394330226714,
+    "case": "mixed/97"
+  },
+  {
+    "ticks": 598,
+    "overridden": 598,
+    "max_tilt": 0.0281566182531917,
+    "peak_torque": 12.380173883330421,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00043526882216128783,
+    "case": "mixed/98"
+  },
+  {
+    "ticks": 640,
+    "overridden": 640,
+    "max_tilt": 0.04688953578060631,
+    "peak_torque": 12.380173883330421,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0006305572532978659,
+    "case": "mixed/99"
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.010064459555883927,
+    "peak_torque": 6.8776753009093055,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0004778379123228806,
+    "case": "mass/0/0",
+    "tracked": 0.04996493935694944
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.027027124669794945,
+    "peak_torque": 13.33975800710803,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0008976319055290084,
+    "case": "mass/0/1",
+    "tracked": 0.04691592617892129
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.023712392399226873,
+    "peak_torque": 13.385627152144941,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000485801905444358,
+    "case": "mass/0/2",
+    "tracked": 0.05072421465524684
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.008183559116824462,
+    "peak_torque": 6.866993279340282,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.000979308294476279,
+    "case": "mass/1/0",
+    "tracked": 0.049918109349897835
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.048067637731283384,
+    "peak_torque": 14.281635274982477,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.004394528227444171,
+    "case": "mass/1/1",
+    "tracked": 0.04017613963166456
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.04433827835562358,
+    "peak_torque": 14.454786858863201,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0021410128790095816,
+    "case": "mass/1/2",
+    "tracked": 0.050889552433363294
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.013279967399688923,
+    "peak_torque": 6.894732565576263,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00037842985627924825,
+    "case": "mass/2/0",
+    "tracked": 0.04999152815835881
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.030951139075925813,
+    "peak_torque": 13.778112970726779,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00028652368591531387,
+    "case": "mass/2/1",
+    "tracked": 0.0430270969709504
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.025762752993137725,
+    "peak_torque": 12.715300599709256,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.00036549933072476477,
+    "case": "mass/2/2",
+    "tracked": 0.04936424750371238
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.007897099888209518,
+    "peak_torque": 6.94476314889495,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0004128832897244115,
+    "case": "mass/3/0",
+    "tracked": 0.050089045450300414
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.05061208540600302,
+    "peak_torque": 13.131474185177783,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0016459979663036974,
+    "case": "mass/3/1",
+    "tracked": 0.03851070193000988
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.04263480120137738,
+    "peak_torque": 13.518030814090674,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0011300114964745529,
+    "case": "mass/3/2",
+    "tracked": 0.05094479876105849
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.00995934212632896,
+    "peak_torque": 7.00632036497949,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0001419946377656365,
+    "case": "mass/4/0",
+    "tracked": 0.05015372239517034
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.02018049814597284,
+    "peak_torque": 13.234220735567176,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0006595327791523772,
+    "case": "mass/4/1",
+    "tracked": 0.045154637559634205
+  },
+  {
+    "ticks": 425,
+    "overridden": 425,
+    "max_tilt": 0.037538494507526096,
+    "peak_torque": 13.039015660012309,
+    "saturation": 0,
+    "non_wheel_contact_ms": 0,
+    "final_speed": 0.0016023185509585814,
+    "case": "mass/4/2",
+    "tracked": 0.04931796187665899
+  }
+]
