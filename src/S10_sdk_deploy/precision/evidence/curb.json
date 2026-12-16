@@ -12,10 +12,10 @@
     },
     "SI": {
       "start_x": -0.05151279493179517,
-      "end_x": 0.853865311261199,
+      "end_x": 0.9066296231861734,
       "past_marker": true,
       "peak_torque": 6.8800028454827595,
-      "trajectory_sha256": "4df39f8a58ba47cc484ee875f9a0dbc770d81deed105aeb1b92b84321c3b2d19"
+      "trajectory_sha256": "56ad0ad5658a503836f2cee4ed0c0ce0aee43866cf85e2d9b6883d2c516545f6"
     }
   },
   {
@@ -50,10 +50,10 @@
     },
     "SI": {
       "start_x": -0.05151279493179517,
-      "end_x": 0.11263751569986563,
-      "past_marker": false,
+      "end_x": 0.8789729433389079,
+      "past_marker": true,
       "peak_torque": 6.8800028454827595,
-      "trajectory_sha256": "f2bf5a2dd6378c502e9ff537477cdd4d0671de0dbc69e517225a828be27f1b7e"
+      "trajectory_sha256": "ccb93a2fc29328c97bec876ae1c43aaa6ae0500d3f62ab3555b96b2a159e44e2"
     }
   },
   {
@@ -88,10 +88,10 @@
     },
     "SI": {
       "start_x": -0.05151279493179517,
-      "end_x": 0.09774153165686153,
-      "past_marker": false,
+      "end_x": 0.8173986056715408,
+      "past_marker": true,
       "peak_torque": 6.8800028454827595,
-      "trajectory_sha256": "53e1353395242c011b604c82a597a956c27cba9205b457e31b041598855515a2"
+      "trajectory_sha256": "be367a601d0afd6deafda19c83ee3ea2d536210e835da074ac23219e58bd59ba"
     }
   },
   {
@@ -126,10 +126,10 @@
     },
     "SI": {
       "start_x": -0.05151279493179517,
-      "end_x": 0.07721018565303178,
+      "end_x": 0.06054594959332778,
       "past_marker": false,
-      "peak_torque": 6.8800028454827595,
-      "trajectory_sha256": "6b539674bc11c65f315ff65639d416cd1912ea9ba054df20a6af6ccb321f2867"
+      "peak_torque": 8.35011480636437,
+      "trajectory_sha256": "1031af8cacb66429ae92906483cc4a97838323e34dc5b5f8f86c0ec2e1b76a66"
     }
   },
   {

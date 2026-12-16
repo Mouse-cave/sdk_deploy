@@ -8,6 +8,8 @@ import json
 import math
 from pathlib import Path
 
+from audit_load import audit
+
 HERE = Path(__file__).resolve().parent
 AXES = ('forward', 'lateral', 'yaw')
 WINDOWS = ('10', '16', '24', '30', '60')
@@ -216,6 +218,7 @@ def main():
     regression(args.folder)
     steps(args.folder / 'bridge', True)
     stress(args.folder / 'bridge')
+    audit(args.folder)
     print('Table checks completed. This does not check real hardware or temperatures.')
 
 

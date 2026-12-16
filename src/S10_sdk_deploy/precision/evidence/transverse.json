@@ -26,20 +26,20 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.06410966925996203,
-      "peak_torque": 20.20409557234258,
+      "max_tilt": 0.05119933589717359,
+      "peak_torque": 14.26375595709754,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.013331270544116477,
-      "trajectory_sha256": "003e353365e67e4ffd368d3948def16d87537b697e353d08751f27c5012200a9",
-      "max_abs_yaw_rad": 0.10476273989027393,
+      "final_speed": 0.010529354316919787,
+      "trajectory_sha256": "474318fb366641d1b110855201decfeb99368f58a78ecf4b73139e40835d45d7",
+      "max_abs_yaw_rad": 0.10460961358104787,
       "wheel_centres_m": [
-        0.16847783767529087,
-        -0.15212624667472097,
-        0.16511733749367247,
-        -0.17394994569125782
+        0.2960962560523483,
+        -0.02875643239271173,
+        0.35714654550365466,
+        0.021851553155384826
       ],
-      "end_signed_y_m": 0.0009683097957851027,
+      "end_signed_y_m": 0.1533595282313786,
       "all_hubs_past": false
     }
   },
@@ -818,20 +818,20 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.09067093127938389,
-      "peak_torque": 21.25464781964984,
+      "max_tilt": 0.13727534395511487,
+      "peak_torque": 21.139711899825283,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.012455122349350508,
-      "trajectory_sha256": "7f0c5adb3d65d6cea2ba65b837f47069aafbc6460ceb28cdb4123cf297e7399a",
-      "max_abs_yaw_rad": 0.09200874254713579,
+      "final_speed": 0.00920595786444686,
+      "trajectory_sha256": "00e4317a672833faeec2f37240e0554ab81b91f440dd6fcc769ef17590e867d0",
+      "max_abs_yaw_rad": 0.0764300803743409,
       "wheel_centres_m": [
-        0.1454635339049425,
-        -0.18205567783883336,
-        0.16220153806339643,
-        -0.17421126804531523
+        0.1655893605106411,
+        -0.1621149471177351,
+        0.17646937344824787,
+        -0.1551264794834038
       ],
-      "end_signed_y_m": -0.013199279927428144,
+      "end_signed_y_m": 0.005026830061085785,
       "all_hubs_past": false
     }
   },
@@ -1610,20 +1610,20 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.03445216103268384,
-      "peak_torque": 16.002314013761406,
+      "max_tilt": 0.08240736366909382,
+      "peak_torque": 20.612376826033245,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.011254232763986216,
-      "trajectory_sha256": "0da39a949ba103d72fe2129bee59f774e6700106f038e0acc8273fccfecea7c8",
-      "max_abs_yaw_rad": 0.13891665780491302,
+      "final_speed": 0.010491466817730263,
+      "trajectory_sha256": "e5e6f68952f169c414e8438dac6d1c342e985a25dc2f497b9d07e6b89a5f04a9",
+      "max_abs_yaw_rad": 0.09244750419542785,
       "wheel_centres_m": [
-        0.20589936486709431,
-        -0.12335563666069096,
-        0.19325015254705813,
-        -0.14580925859609334
+        0.15216070004625878,
+        -0.1748097141743988,
+        0.17610067720429212,
+        -0.1557025278325808
       ],
-      "end_signed_y_m": 0.026594045633582565,
+      "end_signed_y_m": -0.0016664443154422038,
       "all_hubs_past": false
     }
   },
@@ -2402,20 +2402,20 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.10146555786228342,
-      "peak_torque": 19.18122533881821,
+      "max_tilt": 0.10718672903647937,
+      "peak_torque": 18.61201738223992,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.012448436284518541,
-      "trajectory_sha256": "fbffe6e747dd0eeaf6b14b5698ede57fbc07f5e126d3590990119f646f47a0f4",
-      "max_abs_yaw_rad": 0.07430257602158839,
+      "final_speed": 0.012448575078661827,
+      "trajectory_sha256": "d1d7671e175dc84220807f64ebe9d9fa20fe95dca5b9a3d9ccdca5d125006932",
+      "max_abs_yaw_rad": 0.07096309613765273,
       "wheel_centres_m": [
-        0.1587142816153405,
-        -0.16903058432590756,
-        0.17087432627172694,
-        -0.16581131942455457
+        0.16141858961273628,
+        -0.16625403446146492,
+        0.17513807621576827,
+        -0.16146907701030166
       ],
-      "end_signed_y_m": -0.0023885084087972653,
+      "end_signed_y_m": 0.0011423681492533874,
       "all_hubs_past": false
     }
   },
@@ -3194,20 +3194,20 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.04693817077296033,
-      "peak_torque": 22.513523154801597,
+      "max_tilt": 0.11502498573786565,
+      "peak_torque": 21.509392673855825,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.012428533166702154,
-      "trajectory_sha256": "97006a8896cf0edf8777b4039db701c8d127097775da505bb9ace7a861532163",
-      "max_abs_yaw_rad": 0.06591520248242788,
+      "final_speed": 0.012459017063857629,
+      "trajectory_sha256": "cf088e29e96d28fbadeb4555c6da81ced01584582edfb9ebc373be3879878ac0",
+      "max_abs_yaw_rad": 0.07170672198549635,
       "wheel_centres_m": [
-        0.1405927295141765,
-        -0.1869140373791396,
-        0.15751760508849044,
-        -0.17904182591995044
+        0.15694892780977027,
+        -0.1708496622400948,
+        0.16740767160707432,
+        -0.16931993284808575
       ],
-      "end_signed_y_m": -0.01800555411957204,
+      "end_signed_y_m": -0.00503839892282035,
       "all_hubs_past": false
     }
   },
@@ -3986,21 +3986,21 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.026154017080860997,
-      "peak_torque": 16.327117721367046,
+      "max_tilt": 0.02209442763938507,
+      "peak_torque": 12.504438359002005,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.014035718772849868,
-      "trajectory_sha256": "88b27d3650b178fb394a8f512bd719a163e0ec61629eb146b53a14dde04aa66e",
-      "max_abs_yaw_rad": 0.09418680188898254,
+      "final_speed": 0.03772518903095779,
+      "trajectory_sha256": "f612be39b87c9b237514c91bbc81b7f3bc2b4ab385d0d7b5fdc65448328c3bed",
+      "max_abs_yaw_rad": 0.010975807755705471,
       "wheel_centres_m": [
-        0.16296789294908393,
-        -0.16398286757361316,
-        0.20606414043820798,
-        -0.1286541765677156
+        1.027769909936375,
+        0.8261832130611099,
+        1.0254651017090444,
+        0.8400101172803252
       ],
-      "end_signed_y_m": 0.01710664413500116,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.9083461759079579,
+      "all_hubs_past": true
     }
   },
   {
@@ -4030,21 +4030,21 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.033053385731243404,
-      "peak_torque": 16.3335765309621,
+      "max_tilt": 0.02501472356173505,
+      "peak_torque": 12.041291288227029,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.021216438604083118,
-      "trajectory_sha256": "7c90d4d5aa6ee21baea136aa47391fef1d807326f0e1e806797aa04f346a64b4",
-      "max_abs_yaw_rad": 0.0817066204452715,
+      "final_speed": 0.042717095403948795,
+      "trajectory_sha256": "dc039e0af416a8fdfbe0d79cf25c87bb8d62d4a53e752b742d84ebe4c0fcee56",
+      "max_abs_yaw_rad": 0.013641720916792797,
       "wheel_centres_m": [
-        -0.09588847882425859,
-        0.2274918109112579,
-        -0.12249192110813178,
-        0.2124449817834247
+        0.8308409396143808,
+        1.0313630654480734,
+        0.8203760507432843,
+        1.03118227980691
       ],
-      "end_signed_y_m": 0.05489372720545559,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.9537438909349769,
+      "all_hubs_past": true
     }
   },
   {
@@ -4074,21 +4074,21 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.01598487268278775,
-      "peak_torque": 13.099902761954718,
+      "max_tilt": 0.021769567472737887,
+      "peak_torque": 12.504438359002005,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.01183077181481181,
-      "trajectory_sha256": "406bf3b6b7d255d77f950e48c47672ccc153219d04e0b8211ba9f4fecf7d7048",
-      "max_abs_yaw_rad": 0.18968032365382617,
+      "final_speed": 0.03929658584937576,
+      "trajectory_sha256": "68645c00fcd2664f98f2c5aaac1dc01262c08544814be69534fdddc2a39623e3",
+      "max_abs_yaw_rad": 0.01856743715452227,
       "wheel_centres_m": [
-        0.24354264521413976,
-        -0.08500981737058207,
-        0.2097311059335351,
-        -0.12819926918543267
+        1.0154952193435307,
+        0.8141567105332518,
+        1.0135568945268436,
+        0.828095214124277
       ],
-      "end_signed_y_m": 0.05680566420044115,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.8968467794930757,
+      "all_hubs_past": true
     }
   },
   {
@@ -4119,20 +4119,20 @@
       "ticks": 1000,
       "overridden": null,
       "max_tilt": 0.02501472356173505,
-      "peak_torque": 14.538866633465208,
+      "peak_torque": 12.041291288227029,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.02133680144072388,
-      "trajectory_sha256": "75a8e343c3fa8ee00565665a0bd4fe2b3d7cba196333fc7fb60a6052b45775af",
-      "max_abs_yaw_rad": 0.3925891993027668,
+      "final_speed": 0.04940912320055088,
+      "trajectory_sha256": "da89661349c4cd658995a98c560c043744ccab03ed167bd724e042de2af44b80",
+      "max_abs_yaw_rad": 0.013641720916792797,
       "wheel_centres_m": [
-        -0.03792829548377676,
-        0.25471854658006476,
-        -0.22857386756862919,
-        0.07064183983159349
+        0.8237666902703303,
+        1.0222352936531853,
+        0.8108766013047284,
+        1.020415694161003
       ],
-      "end_signed_y_m": 0.013929081787362832,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.9484208710142252,
+      "all_hubs_past": true
     }
   },
   {
@@ -4162,21 +4162,21 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.02360318653904826,
-      "peak_torque": 15.525884704357718,
+      "max_tilt": 0.0169923966415541,
+      "peak_torque": 12.504438359002005,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.011961663750065545,
-      "trajectory_sha256": "6f5c8315ed23436fb8c6868d3f2c8c413d5b7b13c2a171e0b0f3faee2030f105",
-      "max_abs_yaw_rad": 0.1074606588451118,
+      "final_speed": 0.0409660498945972,
+      "trajectory_sha256": "4dd098dd96bc445e63706306e9bbba0549bc306c9773c31eb0d8ae56cf02a0c1",
+      "max_abs_yaw_rad": 0.006468718065097662,
       "wheel_centres_m": [
-        0.36271253745406407,
-        0.03425115991198278,
-        0.36491888015845214,
-        0.027128731445300383
+        1.0317341336461163,
+        0.830517794184534,
+        1.0300545285616276,
+        0.8446490668068045
       ],
-      "end_signed_y_m": 0.19423816698213084,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.9137980392738679,
+      "all_hubs_past": true
     }
   },
   {
@@ -4206,21 +4206,21 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.02501472356173505,
-      "peak_torque": 14.518212448667244,
+      "max_tilt": 0.02598925530631834,
+      "peak_torque": 12.041291288227029,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.021338908677456504,
-      "trajectory_sha256": "84a2e203aee2f683cfbb0a615ee94b672b32df7162fd600d98aa9cc2bdbec637",
-      "max_abs_yaw_rad": 0.3871094539069052,
+      "final_speed": 0.048450312507359296,
+      "trajectory_sha256": "8378a57cc85744aea9cf5ba589797600177679069bec3e74d5a3694a5f083fb8",
+      "max_abs_yaw_rad": 0.013641720916792797,
       "wheel_centres_m": [
-        -0.04197006953695582,
-        0.25145333665517555,
-        -0.23030853868223097,
-        0.06973644441599613
+        0.837018567672153,
+        1.037958496134534,
+        0.8269404224941148,
+        1.0371502835714985
       ],
-      "end_signed_y_m": 0.01146064583043372,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.960095049173651,
+      "all_hubs_past": true
     }
   },
   {
@@ -4250,21 +4250,21 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.023603256137966325,
-      "peak_torque": 15.5258852537362,
+      "max_tilt": 0.016992399562714477,
+      "peak_torque": 12.504438359002005,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.011961644689360333,
-      "trajectory_sha256": "c9abebbc0c605ed283773bebcd15f91ba31c40f8d062ed40595df9bff15b47a1",
-      "max_abs_yaw_rad": 0.10746065368381572,
+      "final_speed": 0.0408719390978267,
+      "trajectory_sha256": "476177d9b5803ee6cc6a423f28ac0aefcee756d3046474da5e3cb387d0f91d4c",
+      "max_abs_yaw_rad": 0.006468735237187478,
       "wheel_centres_m": [
-        0.36270968575007717,
-        0.03424826372864164,
-        0.364914391994908,
-        0.02712420908819025
+        1.0359275617688906,
+        0.8341845089560851,
+        1.0336083311786004,
+        0.8478101040491154
       ],
-      "end_signed_y_m": 0.19423446585731144,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.916863966747036,
+      "all_hubs_past": true
     }
   },
   {
@@ -4294,21 +4294,21 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.032132580968049135,
-      "peak_torque": 16.41834841667596,
+      "max_tilt": 0.02501472356173505,
+      "peak_torque": 12.041291288227029,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.018980661657792067,
-      "trajectory_sha256": "48ce31634664c6c798865531d984d23068b1dcee6acde57fd2b2e354197875c4",
-      "max_abs_yaw_rad": 0.09263303396451128,
+      "final_speed": 0.04831642556295913,
+      "trajectory_sha256": "cf34aaea87e8cd4c6356c8d0cd56e7c5b80dc85b02070f484962c8a1c89d72b5",
+      "max_abs_yaw_rad": 0.013641720916792797,
       "wheel_centres_m": [
-        -0.08282940195849894,
-        0.23097366140228937,
-        -0.05742103955840032,
-        0.28042442459169015
+        0.8237837760693109,
+        1.022342346572361,
+        0.8109439991072911,
+        1.020503420762887
       ],
-      "end_signed_y_m": 0.09339335906256348,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.9478882324865672,
+      "all_hubs_past": true
     }
   },
   {
@@ -4338,114 +4338,26 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.03612529938083163,
-      "peak_torque": 16.154514075989947,
+      "max_tilt": 0.01598487268278775,
+      "peak_torque": 12.504438359002005,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.0062118372727789795,
-      "trajectory_sha256": "f5548a780952902309bb60d07da7da6ad233b3113f1c58d464bf1ed5283eb634",
-      "max_abs_yaw_rad": 0.5099083793903891,
+      "final_speed": 0.04059807860870696,
+      "trajectory_sha256": "5b1ac36ba97fab609e328d9e4cccc6e57fe057b276d6bc83da08d2acfd6b04bf",
+      "max_abs_yaw_rad": 0.009207189518275092,
       "wheel_centres_m": [
-        0.2446851335569919,
-        -0.02751348098120445,
-        0.4855526224018667,
-        0.20228227547239494
+        1.0314632646060402,
+        0.8301823091642185,
+        1.0297182024855316,
+        0.8443127773740938
       ],
-      "end_signed_y_m": 0.2254409522052782,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.9133606420878222,
+      "all_hubs_past": true
     }
   },
   {
     "height_m": 0.002,
     "edge_m": 0.266,
-    "sign": -1,
-    "seconds": 20.0,
-    "PRISTINE": {
-      "ticks": 1000,
-      "overridden": null,
-      "max_tilt": 0.00378239273515269,
-      "peak_torque": 5.9362104981840575,
-      "saturation": 0,
-      "non_wheel_contact_ms": 0,
-      "final_speed": 0.020926133206105726,
-      "trajectory_sha256": "17d2ebacf76a1a3cb501978b1ed877f485b9af9a6f8c0eb1bef3d658af89d73b",
-      "max_abs_yaw_rad": 0.11607234145559833,
-      "wheel_centres_m": [
-        -0.15847443306585654,
-        0.1613475688819963,
-        -0.22601707521146422,
-        0.10514032077415045
-      ],
-      "end_signed_y_m": -0.028373252410255533,
-      "all_hubs_past": false
-    },
-    "SI": {
-      "ticks": 1000,
-      "overridden": null,
-      "max_tilt": 0.02562570902699378,
-      "peak_torque": 14.822654181293071,
-      "saturation": 0,
-      "non_wheel_contact_ms": 0,
-      "final_speed": 0.021350585383130023,
-      "trajectory_sha256": "ebbec313f557e3c5039b2448311f2bf0cd3373af72054b02b1282e5119ade9ce",
-      "max_abs_yaw_rad": 0.39334168306527145,
-      "wheel_centres_m": [
-        0.026305741812832392,
-        0.31882605588825147,
-        -0.16464426845440153,
-        0.13441196731607372
-      ],
-      "end_signed_y_m": 0.07793959611209632,
-      "all_hubs_past": false
-    }
-  },
-  {
-    "height_m": 0.002,
-    "edge_m": 0.286,
-    "sign": 1,
-    "seconds": 20.0,
-    "PRISTINE": {
-      "ticks": 1000,
-      "overridden": null,
-      "max_tilt": 0.002652406497913328,
-      "peak_torque": 6.038359462057956,
-      "saturation": 0,
-      "non_wheel_contact_ms": 0,
-      "final_speed": 0.012430737237495387,
-      "trajectory_sha256": "8cff82058dc184779af76afa80cd340ebc4c28b858edb1e37d6936f1419adddf",
-      "max_abs_yaw_rad": 0.10749049452791304,
-      "wheel_centres_m": [
-        0.14964911136011216,
-        -0.17402061635498242,
-        0.2113427979185537,
-        -0.12102955982527006
-      ],
-      "end_signed_y_m": 0.015707913778679503,
-      "all_hubs_past": false
-    },
-    "SI": {
-      "ticks": 1000,
-      "overridden": null,
-      "max_tilt": 0.022743103253121025,
-      "peak_torque": 15.373179376886547,
-      "saturation": 0,
-      "non_wheel_contact_ms": 0,
-      "final_speed": 0.011969489483170993,
-      "trajectory_sha256": "e9b32549c469e221bedc9038a0b953ec50cced458c2e78ef3e3b12ef24ffaf93",
-      "max_abs_yaw_rad": 0.11257288351890737,
-      "wheel_centres_m": [
-        0.42257225030407325,
-        0.09396820527789324,
-        0.4186256662175529,
-        0.08069666726892916
-      ],
-      "end_signed_y_m": 0.2509160001281913,
-      "all_hubs_past": false
-    }
-  },
-  {
-    "height_m": 0.002,
-    "edge_m": 0.286,
     "sign": -1,
     "seconds": 20.0,
     "PRISTINE": {
@@ -4471,19 +4383,107 @@
       "ticks": 1000,
       "overridden": null,
       "max_tilt": 0.02501472356173505,
-      "peak_torque": 14.4976182329394,
+      "peak_torque": 12.041291288227029,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.02134843107150706,
-      "trajectory_sha256": "ca3dbf31da20c3e3a6f93dfa41259e5ef978f25ed92fcce88dea95b7aa847987",
-      "max_abs_yaw_rad": 0.37926653104334707,
+      "final_speed": 0.0455266936926006,
+      "trajectory_sha256": "d1b8427840f3a3a1cba595075a4a6b018ba9b4d6ddce08df8435fa4aee77df29",
+      "max_abs_yaw_rad": 0.013641720916792797,
       "wheel_centres_m": [
-        0.027221318923184266,
-        0.321729398338116,
-        -0.1578026335149341,
-        0.14339607389709022
+        0.8380537461059666,
+        1.0387248971756267,
+        0.8278989698884822,
+        1.0379957287304542
       ],
-      "end_signed_y_m": 0.0828957698923889,
+      "end_signed_y_m": 0.9607855514985479,
+      "all_hubs_past": true
+    }
+  },
+  {
+    "height_m": 0.002,
+    "edge_m": 0.286,
+    "sign": 1,
+    "seconds": 20.0,
+    "PRISTINE": {
+      "ticks": 1000,
+      "overridden": null,
+      "max_tilt": 0.002652406497913328,
+      "peak_torque": 6.038359462057956,
+      "saturation": 0,
+      "non_wheel_contact_ms": 0,
+      "final_speed": 0.012430737237495387,
+      "trajectory_sha256": "8cff82058dc184779af76afa80cd340ebc4c28b858edb1e37d6936f1419adddf",
+      "max_abs_yaw_rad": 0.10749049452791304,
+      "wheel_centres_m": [
+        0.14964911136011216,
+        -0.17402061635498242,
+        0.2113427979185537,
+        -0.12102955982527006
+      ],
+      "end_signed_y_m": 0.015707913778679503,
+      "all_hubs_past": false
+    },
+    "SI": {
+      "ticks": 1000,
+      "overridden": null,
+      "max_tilt": 0.03208865904432864,
+      "peak_torque": 12.504438359002005,
+      "saturation": 0,
+      "non_wheel_contact_ms": 0,
+      "final_speed": 0.04337636795260833,
+      "trajectory_sha256": "eb8e66b6bb99621fb7f07c5b038d99c0205e1c30cd27a1bc615e8eb9bdbb1e9f",
+      "max_abs_yaw_rad": 0.015758137256518215,
+      "wheel_centres_m": [
+        1.0243833874240296,
+        0.8231664152280906,
+        1.022984712549317,
+        0.8375839502686272
+      ],
+      "end_signed_y_m": 0.907152726808309,
+      "all_hubs_past": true
+    }
+  },
+  {
+    "height_m": 0.002,
+    "edge_m": 0.286,
+    "sign": -1,
+    "seconds": 20.0,
+    "PRISTINE": {
+      "ticks": 1000,
+      "overridden": null,
+      "max_tilt": 0.00378239273515269,
+      "peak_torque": 5.9362104981840575,
+      "saturation": 0,
+      "non_wheel_contact_ms": 0,
+      "final_speed": 0.020926133206105726,
+      "trajectory_sha256": "17d2ebacf76a1a3cb501978b1ed877f485b9af9a6f8c0eb1bef3d658af89d73b",
+      "max_abs_yaw_rad": 0.11607234145559833,
+      "wheel_centres_m": [
+        -0.15847443306585654,
+        0.1613475688819963,
+        -0.22601707521146422,
+        0.10514032077415045
+      ],
+      "end_signed_y_m": -0.028373252410255533,
+      "all_hubs_past": false
+    },
+    "SI": {
+      "ticks": 1000,
+      "overridden": null,
+      "max_tilt": 0.04746156065705596,
+      "peak_torque": 12.041291288227029,
+      "saturation": 0,
+      "non_wheel_contact_ms": 0,
+      "final_speed": 0.02314077450818359,
+      "trajectory_sha256": "fa85a1a5a439e1ff3f06a6fd847e98b2a8749f242d5366f82771841c9c7c0327",
+      "max_abs_yaw_rad": 0.29679666000243465,
+      "wheel_centres_m": [
+        0.257637224403666,
+        0.5781814390255218,
+        0.34942631700342847,
+        0.681717658387256
+      ],
+      "end_signed_y_m": 0.46776354356480926,
       "all_hubs_past": false
     }
   },
@@ -4514,21 +4514,21 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.022743255724185403,
-      "peak_torque": 15.373183363669815,
+      "max_tilt": 0.01605796205221941,
+      "peak_torque": 12.504438359002005,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.011969453281182174,
-      "trajectory_sha256": "7c548327ca4912076f3a6364423f2bc157fa3ea765a661a4921b01180092a271",
-      "max_abs_yaw_rad": 0.11257285123354652,
+      "final_speed": 0.03782250013854526,
+      "trajectory_sha256": "15fab945d06c05654d0e651924b60f4334e5fa942eb1993b4364a6955e24b009",
+      "max_abs_yaw_rad": 0.007813265252559192,
       "wheel_centres_m": [
-        0.4225656889974233,
-        0.09396153169286739,
-        0.41861353080867575,
-        0.08068441945121659
+        1.0355274509601289,
+        0.8340094078552666,
+        1.0332763657808424,
+        0.8477941061002324
       ],
-      "end_signed_y_m": 0.2509065633338069,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.9161765928755234,
+      "all_hubs_past": true
     }
   },
   {
@@ -4558,21 +4558,21 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.0350789396637624,
-      "peak_torque": 17.79084658895224,
+      "max_tilt": 0.02501472356173505,
+      "peak_torque": 12.041291288227029,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.02123599101331183,
-      "trajectory_sha256": "f0d7cc14699110154824df0f26002fd642b8c0a2deac0422882225599abf8c3b",
-      "max_abs_yaw_rad": 0.06412189720350842,
+      "final_speed": 0.04289713651047445,
+      "trajectory_sha256": "f34259f15e37f242b9716174a0af73b635097524fa17c103d1d706faa98e66f8",
+      "max_abs_yaw_rad": 0.013641720916792797,
       "wheel_centres_m": [
-        0.01244854114637202,
-        0.33505989682847775,
-        -0.02471007773053459,
-        0.30921672473999084
+        0.8348568241646459,
+        1.0357574936713383,
+        0.8248131889923817,
+        1.0363104814403497
       ],
-      "end_signed_y_m": 0.15744338437294417,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.958270187517383,
+      "all_hubs_past": true
     }
   },
   {
@@ -4602,21 +4602,21 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.038396936149392,
-      "peak_torque": 15.821564177016914,
+      "max_tilt": 0.016542488012130842,
+      "peak_torque": 12.504438359002005,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.00642438299995407,
-      "trajectory_sha256": "bffb00757ced6f9a2f7738d67692eec5b9d31b7b895bca4c51d43d0e6e4fcb80",
-      "max_abs_yaw_rad": 0.4906901774600485,
+      "final_speed": 0.04281929587095468,
+      "trajectory_sha256": "3bc6ee7a51dd279baa9bf49adaac43fd8ac3bd122dc35534097be3b1821089dd",
+      "max_abs_yaw_rad": 0.00975315555272488,
       "wheel_centres_m": [
-        0.3048475312058908,
-        0.029341909989389833,
-        0.5380498376371732,
-        0.2513086077353863
+        1.029909209650356,
+        0.8286778859709318,
+        1.028419283081175,
+        0.8429731675547248
       ],
-      "end_signed_y_m": 0.28004258159028844,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.9123163431528153,
+      "all_hubs_past": true
     }
   },
   {
@@ -4646,21 +4646,21 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.03669498049837093,
-      "peak_torque": 17.1410991548225,
+      "max_tilt": 0.02501472356173505,
+      "peak_torque": 12.041291288227029,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.020354757610230395,
-      "trajectory_sha256": "e41ecde04ad91c71636ec96d8bbbef415be4bb33891049b3bcab470fdfc2047a",
-      "max_abs_yaw_rad": 0.0669168263277182,
+      "final_speed": 0.055630635840075784,
+      "trajectory_sha256": "04ff1c83499660b251d8c8df20de014541b57158ba7a9325cb323e1823e4b0f0",
+      "max_abs_yaw_rad": 0.013641720916792797,
       "wheel_centres_m": [
-        -0.004475993928685737,
-        0.3127191022114522,
-        -0.00702239468582623,
-        0.33047890110614125
+        0.8361401322567749,
+        1.0361726744155706,
+        0.8250005275516521,
+        1.0339320640413234
       ],
-      "end_signed_y_m": 0.1583733691035051,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.9585153048272709,
+      "all_hubs_past": true
     }
   },
   {
@@ -4690,21 +4690,21 @@
     "SI": {
       "ticks": 1000,
       "overridden": null,
-      "max_tilt": 0.021170983192820084,
-      "peak_torque": 15.115174936916613,
+      "max_tilt": 0.01598487268278775,
+      "peak_torque": 12.504438359002005,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.011983065143151346,
-      "trajectory_sha256": "dd0b0761f8f0fb30e11baf78b1b40dfec0869e2d471206d0ca54623376556c03",
-      "max_abs_yaw_rad": 0.12320848551973496,
+      "final_speed": 0.04314536900594935,
+      "trajectory_sha256": "13ce97bdf4caf8aed7b5f9fb384bb2218d5a8aed7bec2e4b69b885a700aaaf4f",
+      "max_abs_yaw_rad": 0.0075468368547847615,
       "wheel_centres_m": [
-        0.47827005665280364,
-        0.14957233527724084,
-        0.46615411426880793,
-        0.1281462978316126
+        1.033700443880452,
+        0.8324616050451622,
+        1.0322414233663268,
+        0.8467918436993012
       ],
-      "end_signed_y_m": 0.3024403999103185,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.9163803678802535,
+      "all_hubs_past": true
     }
   },
   {
@@ -4735,20 +4735,20 @@
       "ticks": 1000,
       "overridden": null,
       "max_tilt": 0.02501472356173505,
-      "peak_torque": 14.466302471336322,
+      "peak_torque": 12.041291288227029,
       "saturation": 0,
       "non_wheel_contact_ms": 0,
-      "final_speed": 0.021358444802947144,
-      "trajectory_sha256": "a91554084c6dc7ff55168f2de1cf02d7111e0060cee89621069ac72252ee1bc6",
-      "max_abs_yaw_rad": 0.37925461856484555,
+      "final_speed": 0.05221267568255232,
+      "trajectory_sha256": "c452113b4ef07f94a37a8e579d2f51281ede627af5d8745cfad022ea724f062a",
+      "max_abs_yaw_rad": 0.013641720916792797,
       "wheel_centres_m": [
-        0.10039874448213008,
-        0.3948962957680208,
-        -0.08460935613593609,
-        0.2165561974706438
+        0.8331360159821193,
+        1.0308169467719455,
+        0.819236609519438,
+        1.0281178401997648
       ],
-      "end_signed_y_m": 0.15607252268939292,
-      "all_hubs_past": false
+      "end_signed_y_m": 0.9581738753435947,
+      "all_hubs_past": true
     }
   }
 ]

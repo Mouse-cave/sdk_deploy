@@ -80,7 +80,43 @@ class LevelWalk {
         }
         return true;
     }
+    // Estimate a small lateral load imbalance from the last unmodified
+    // reference, before lifting a wheel. Numerical calibration is specific
+    // to this model and the original SDK PD gains. No measured effort or
+    // simulator-only information enters the estimate.
+    Joints resting_{};
+    bool have_rest_{};
+    double trim_y_{};
+
+    double rest_offset(const State& st) const {
+        if (!have_rest_) return 0.;
+        double total = 0., bias = 0.;
+        for (int j=0; j<16; j+=4) {
+            for (int k=0; k<3; ++k)
+                if (std::abs(st.dq[j+k]) >= .060) return 0.;
+            const double load = 80.*(resting_[j] - st.q[j]) - 2.*st.dq[j];
+            total += std::abs(load);
+            bias += load;
+        }
+        // The nominal sum of abduction torques at rest is about 3.21 Nm.
+        // Remove the fitted change under a centred load before shifting
+        // the track. Fade very small corrections to zero.
+        if (total <= 15. || total >= 21.6 || std::abs(bias-3.207) >= 2.1)
+            return 0.;
+        const double y = .0076*(bias-3.207) - .0011*(total-18.133);
+        return ease((std::abs(y)-.0008)/.0008) * std::clamp(y,-.0087,.0087);
+    }
+
+    static bool mostly_lateral(const Triple& c) {
+        return std::abs(c[1]) > .2*std::abs(c[2])+std::abs(c[0]);
+    }
+
     void begin(const State& st, const Triple& c, const Targets& from) {
+        if (!active_) trim_y_ = mostly_lateral(c) ? rest_offset(st) : 0.;
+        have_rest_ = false;
+        reset_drive();
+        holding_ = false;
+        hold_error_ = {};
         roll_energy_ = 0.;
         roll_samples_ = stable_ticks_ = outside_ = 0;
         parked_ = false;
@@ -106,7 +142,7 @@ class LevelWalk {
         // Offset its longitudinal contact line to account for the S10's COM.
         for (int i = 0; i < 4; ++i) {
             const double y = feet_[i].y, other = feet_[3-i].y;
-            feet_[i].bias = std::clamp((.029 - .5*(y+other) - nudge_) /
+            feet_[i].bias = std::clamp((.029+trim_y_ - .5*(y+other) - nudge_) /
                             std::max(.09, .5*std::abs(y-other)), -.29, .29);
         }
     }
@@ -176,7 +212,12 @@ class LevelWalk {
 
     bool should_yield(const State& st, const Triple& cmd) {
         const auto gap = rim_gaps(st);
-        outside_ = std::clamp(outside_ + (gap.lowest > .00196 ? 1 : -1), 0, 9);
+        const bool lateral = mostly_lateral(cmd);
+        // Allow a small difference between loaded wheels in a sideways
+        // step. Keep the separate attitude and gyro tests unchanged.
+        const double lowest_limit = lateral ? .0031 : .00196;
+        const double loaded_limit = lateral ? .0034 : .00255;
+        outside_ = std::clamp(outside_ + (gap.lowest > lowest_limit ? 1 : -1), 0, 9);
         // Only compare tilt trends under a settled command. The early
         // rolling motion provides a per-start reference on the nominal model.
         if (time_ > .94 && time_ < 2.10) {
@@ -187,11 +228,10 @@ class LevelWalk {
         const double margin = std::clamp(46.*(rms-.0106), 0., .068);
         const double tilt = std::max(std::abs(st.rpy[0]+.078*st.gyro[0]),
                                      std::abs(st.rpy[1]+.078*st.gyro[1]));
-        const bool lateral = std::abs(cmd[1]) > .2*std::abs(cmd[2])+std::abs(cmd[0]);
         const bool outward = std::abs(st.gyro[0]) > .010 && st.gyro[0]*st.rpy[0] >= 0.;
         const bool alarm = lateral && outward && tilt > .04+margin;
         const bool stable = stable_ticks_*dt > 2.42 && time_ > 2.42;
-        if (outside_ < 2 && !(stable && (gap.loaded > .00255 || alarm))) return false;
+        if (outside_ < 2 && !(stable && (gap.loaded > loaded_limit || alarm))) return false;
         gentle_ = tilt < .026 && std::abs(st.gyro[0]) < .34 && gap.loaded < .003;
         return true;
     }
@@ -291,7 +331,7 @@ class LevelWalk {
                 const double pad = .132*std::max(0.,-next) + .348*std::max(0.,std::abs(next)-.048)
                                    + .14*std::abs(next-v);
                 const double bias = leg.cycle==0 ? .0026 : leg.cycle==1 ? .0015 : 0.;
-                const double target = mid + side*(leg.cycle ? width+pad : .1225)
+                const double target = mid + trim_y_ + side*(leg.cycle ? width+pad : .1225)
                     + bias*std::clamp(v/.05,-1.,1.) + side*(leg.cycle==1 ? .0004 : 0.);
                 leg.stroke = target - leg.anchor - nudge_ +
                     period*((.25+.5*swing)*v+.25*next) + rate*(dt/2-p*period);
@@ -302,6 +342,98 @@ class LevelWalk {
             leg.anchor -= rate*dt;
         }
         if (stepping_) separate(y,load);
+    }
+
+    // A bounded, leaky correction at rest. An interrupted attempt to
+    // roll over a small lip should not carry a drive bias into the stop.
+    Four hold_error_{};
+    bool holding_{};
+    void hold(const State& st, Targets& target) {
+        if (stepping_ || exit_ticks_ || !small(previous_command_) ||
+            std::abs(previous_command_[0])>.002 || time_<.70) {
+            holding_ = false;
+            hold_error_ = {};
+            return;
+        }
+        if (!holding_) {
+            holding_ = true;
+            hold_error_ = {};
+            return;
+        }
+        double mean = 0.;
+        for (int i=0; i<4; ++i) {
+            const int j = 4*i+3;
+            const double err = std::clamp(target.velocity[j] - st.dq[j], -2.5, 2.5);
+            hold_error_[i] = std::clamp(.998*hold_error_[i] + 18.*dt*err, -1.1, 1.1);
+            mean += .25*hold_error_[i];
+        }
+        for (int i=0; i<4; ++i)
+            target.velocity[4*i+3] += mean + .95*(hold_error_[i]-mean);
+    }
+
+    // A sustained rolling deficit may be a small edge or an immovable
+    // obstacle. Allow a short, bounded response. A longer interval is
+    // reserved for measurable motion or pitch change. Decay the response
+    // without relying on a ground-truth speed or a contact sensor.
+    double drive_bias_{}, deficit_{}, corrected_{}, rise_{}, credit_{}, drive_dir_{};
+    int roll_run_{}, age_{}, rearm_{}, cooling_{}, limit_{};
+    void reset_drive() {
+        drive_bias_ = deficit_ = corrected_ = rise_ = credit_ = drive_dir_ = 0.;
+        roll_run_ = age_ = rearm_ = cooling_ = limit_ = 0;
+    }
+
+    void roll_tracking(const State& st, Targets& target) {
+        const double v = speed_[0];
+        const double sign = std::copysign(1.,v);
+        const double magnitude = std::abs(v)/wheel;
+        if (stepping_ || exit_ticks_ || time_<.7 || std::abs(v)<.020 ||
+            !small(previous_command_) || std::abs(previous_command_[0]-v)>.002 ||
+            std::abs(st.rpy[0])>.052 || std::abs(st.rpy[1])>.093 ||
+            std::abs(st.gyro[0])>.34 || std::abs(st.gyro[1])>.34 ||
+            std::abs(st.gyro[2])>.28) {
+            reset_drive();
+            return;
+        }
+        if (drive_dir_*sign<0.) reset_drive();
+        drive_dir_ = sign;
+        double achieved = 0., estimate = 0.;
+        for (int j=3; j<16; j+=4) {
+            const double rate = -sign*st.dq[j];
+            const double a = st.q[j-2], b = a+st.q[j-1];
+            const double va = st.dq[j-2], vb = va+st.dq[j-1];
+            const double side = j==3 || j==11 ? 1. : -1.;
+            const double turn = side*(hip+rim)*st.gyro[2];
+            const double extra = -wheel*vb - link*(std::cos(a)*va + std::cos(b)*vb)
+                                 + .42*st.gyro[1] + turn;
+            estimate += .25*std::clamp(rate+sign*extra/wheel,-.4*magnitude,2.*magnitude);
+            achieved += .25*std::clamp(rate,-.2*magnitude,1.6*magnitude);
+        }
+        corrected_ += .6*(estimate-corrected_);
+        deficit_ += .24*((magnitude-achieved)-deficit_);
+        if (roll_run_<16) { ++roll_run_; return; }
+        if (age_>0) {
+            if (deficit_<.07*magnitude && achieved>.8*magnitude) {
+                if (++rearm_>=20) { reset_drive(); return; }
+            } else rearm_ = 0;
+        }
+        if (age_==0 && deficit_<.25*magnitude) return;
+        rise_ += .21*(-sign*st.rpy[1]-rise_);
+        credit_ = std::min(105.,credit_+std::clamp((corrected_/magnitude-.065)*1.65,0.,1.));
+        if (rise_>.014) limit_ = 185;
+        limit_ = std::max(limit_,static_cast<int>(70.+std::min(50.,credit_*.48)));
+        if (age_<250) ++age_;
+        if (age_>=limit_ || std::abs(st.rpy[1])>.048 || cooling_)
+            cooling_ = std::min(100,cooling_+1);
+        const double ceiling = std::min(1.136,1.9*magnitude);
+        const double e = deficit_-.09*magnitude;
+        drive_bias_ = std::clamp(drive_bias_+dt*(e>0. ? 3.3 : 10.)*e,0.,ceiling);
+        const double fade = 1.-ease(cooling_/34.);
+        const double damp = 1.-ease((corrected_/magnitude-.52)/(1.16-.52));
+        const double relax = .9*magnitude*ease((cooling_-34.)/40.)
+            * ease((deficit_/magnitude-.42)/.34) * ease((corrected_/magnitude+.4)/.33)
+            * (1.-ease((std::abs(st.rpy[1])-.022)/.025));
+        const double nudge = sign*(drive_bias_*fade*damp-relax);
+        for (int j=3; j<16; j+=4) target.velocity[j] -= nudge;
     }
 
     Targets generate(const State& st) {
@@ -349,7 +481,7 @@ class LevelWalk {
                 const double rise = early ? .0129 : .01149 + (phase<2. ? -.0031 : trim);
                 height = .4204 + .0253*ease((u-.445)/.25) - rise*lift + .0018*prep*first;
             } else {
-                x = leg.x*(1.-prep) + prep*f*(-.022) + prep*(i<2 ? .006 : .012);
+                x = leg.x*(1.-prep) + prep*(i<2 ? -.005 : .011);
                 height = .004*prep + .419;
             }
             // Closed-form leg IK including the wheel's bottom contact point.
@@ -400,12 +532,14 @@ class LevelWalk {
             result.position[j+1] = a + cs*(9.81*mx-normal*x)/80.;
             result.position[j+2] = k + cs*(9.81*mk-normal*(x-d1))/80.;
         }
-        const double ff = weight*(stepping_ ? .896 : .92)*(pressure_y-(stepping_ ? mid : .0288))
+        const double ff = weight*(stepping_ ? .896 : .92)*(pressure_y-(stepping_ ? mid+trim_y_ : .0288))
                           *ease((u-.5)/.42);
         const double roll = std::clamp(ff-2.42*st.gyro[0],-8.,8.);
         for (int i=0; i<4; ++i)
             result.position[4*i] += load[i]*(roll + (i<2 ? 2.30 : -2.30)*yaw)/80.;
         if (stepping_) clearance(st,load,result);
+        roll_tracking(st,result);
+        hold(st,result);
         return mix(initial_,result,blend);
     }
 
@@ -484,8 +618,15 @@ public:
             return true;
         }
         if (!active_) {
-            if (!small(cmd) || (!needs_steps(cmd) && std::abs(cmd[0]) <= .002) ||
-                !ready(st)) return false;
+            if (!needs_steps(cmd) && std::abs(cmd[0]) <= .002) {
+                resting_ = stock.position;
+                have_rest_ = true;
+                return false;
+            }
+            if (!small(cmd) || !ready(st)) {
+                have_rest_ = false;
+                return false;
+            }
             begin(st,cmd,stock);
         } else if (needs_steps(cmd) &&
                    (!stepping_ || (parked_ && clock_ > start + 1.74*period))) {

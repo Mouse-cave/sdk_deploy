@@ -1,18 +1,20 @@
-# S10 平地低速指令实验 R2
+# S10 低速运动仿真 R3
 
-针对[开源悬赏 1](https://developer.deeprobotics.cn/community/t/336)的**仿真候选**。由 Mouse Cave Automation 借助 OpenAI Codex 开发，基于 [DeepRoboticsLab/sdk_deploy @ aebe93a7](https://github.com/DeepRoboticsLab/sdk_deploy/tree/aebe93a7db39ecfec01af40ba269b8456b733d94)，沿用仓库 BSD-3-Clause 许可。无新训练、权重或数据集，保留原有 ONNX 及其推理历史。
+[开源悬赏 1](https://developer.deeprobotics.cn/community/t/336)的离线候选。Mouse Cave Automation 使用 OpenAI Codex 编写代码、制作回放并复核。上游 [DeepRoboticsLab/sdk_deploy @ aebe93a7](https://github.com/DeepRoboticsLab/sdk_deploy/tree/aebe93a7db39ecfec01af40ba269b8456b733d94)，遵循原仓库 BSD-3-Clause。沿用官方策略，无再训练或新增权重。默认关闭。未启动 ROS 节点、向实机发送指令或测量关节温度。
 
-[结果与未通过的工况](RESULTS.md) · [35.4 秒双栏回放](evidence/S10-SI.mp4) · [原始汇总](evidence/flat.json) · [控制头文件](s10_level_walk.hpp)
+[数据和局限](RESULTS.md) · [R2 与 R3，含失败的四段回放](evidence/S10-R3.mp4) · [原版与 R3，单轴各 10 秒](evidence/S10-SI.mp4) · [控制器](s10_level_walk.hpp)
 
-本目录仅用于离线评估。未连接控制器、启动 ROS 节点或验证实机。先看横移起步与落脚、零速残移、转向脉动和载荷变化。真实地面、轮胎偏差、关节温升及越障需由厂商进一步判断。
+## 本次解决了什么
 
-## 与[首版](https://github.com/Mouse-cave/sdk_deploy/tree/ea234515cf15db258ffe1d3a936ea6b8877a31cf/src/S10_sdk_deploy/precision)的差别
+[前一版 R2](https://github.com/Mouse-cave/sdk_deploy/tree/811393aca7c5e7c3ddf7326e6c009df26f257581/src/S10_sdk_deploy/precision)在横移有偏载时有过早退出，在小台阶前也可能停住。R3 改了三处。
 
-- R2 调整支撑宽度、载荷分配与轮速。六向分别连续运行 60 秒，取从起步开始的 10、16、24、30、60 秒前缀，逐台核对 16 台电机。480 项扭矩 RMS 比值中最大为 0.993115。窗口重叠，不能视作独立样本。横移十秒位移从 46.57 cm 降至 45.60 cm，峰值扭矩从 11.33 升至 12.50 N·m。
-- 同一次控制会话中，停稳后再次横移或转向会按当时的关节角重新建立落脚参考。补测所有单轴排列和三档间隔。
-- 新增横向门槛对照。在 108 个固定工况里没有四轮全部越过门槛的案例。横移转向时的载荷扰动、退出时的偏航和短时峰值仍值得复核，详见 [RESULTS.md](RESULTS.md)。
+1. 横移起步时，取上一次静止的原策略关节位置目标，用原有 PD 参数估计四个外展关节的负载偏差。对落脚和支撑分配施加限幅修正，最大 8.7 mm。只在横向指令占主导时放宽两个轮缘高差判据，原姿态与角速度边界保持不变。该校正由仿真模型拟合，不能据此估算真实载荷。
+2. 前后滚动时，用轮速和腿部运动估计持续滚动不足。额外速度补偿有上限、计时和衰减。遇到持续阻挡时逐渐收回。没有使用地形标签或力传感器。
+3. 停轮时对滚动误差做带泄漏的限幅积分。保留原厂网络计算、增益、前馈通道和切换机制。复测了连续指令、原厂坡道、抬轮、力矩和异常接触。
 
-无需编译就能核对主要数据，使用 Python 3.10 以上版本在本目录执行 `python3 review.py`。脚本复算发布的 JSON 表，不重新执行仿真。
+在这批固定模拟条件下，96 组偏载横移中达到本地跟踪标准的组数从 75 升至 95。5、8、12 mm 前后向门槛各 20 次均越过，30 mm 仍为 0/20。零件偏差、传感器误差、实际步态、越障和热表现都需要厂商继续验证。**扩展工况中存在电机扭矩 RMS 高于原版、强偏航和未通过的案例。**
+
+仅看结果时，在本目录执行 `python3 review.py`，Python 3.10 及以上无需额外依赖。它交叉检查公开的 JSON、JSONL 记录和头文件指纹，不执行仿真。用 `python3 -m unittest -v test_audit_load` 复核阈值、非有限值、重复键和缺失电机等处理。
 
 ## 接入位置
 
@@ -31,86 +33,71 @@
 - 首次进入要求横滚和俯仰的绝对值均不大于 0.055 rad，另有限制关节角及角速度的检查。速度范围见 `LevelWalk::small`。指令归零会完成已经发起的摆动，保留当前站姿。超出低速范围用 45 个策略周期过渡回原输出。上游控制模式标记非零时重置实验状态。该设计未经设备安全认证。
 - 在迈步过程中，`RimGaps` 根据关节角和机身姿态估计四个轮缘的相对高度，比较最低两点以及预计承重的对角轮。高差或横滚趋势异常时，尝试在 12 或 26 个周期内过渡给原策略，之后要求连续收到 20 个中性输入才允许重新进入。它不读取接触力。这些条件在平地模型上调过，改变载荷可能导致误退出。
 
-## 快速复核
+## 复现实验
 
-以下命令都从本分支仓库根目录执行。使用独立 Python 环境，示例采用 Python 3.12、C++17 编译器及 POSIX shell。请保持 Python 断言开启。下列测试不会联网或启动设备，安装依赖需另行获取软件包。
+从本分支仓库根目录执行，使用新输出目录，保持 Python 断言开启。采用 Python 3.12、C++17，示例 Shell 为 Bash。管道程序需要 Linux AArch64 或 x86_64，使用 SDK 随附的 ONNX Runtime。下载依赖后可离线运行。无需连接设备。复核历史版需要能用 `git archive` 读取下列三个提交，建议完整克隆本分支。
 
 ```bash
-python3 -m venv /tmp/s10-review-venv
-. /tmp/s10-review-venv/bin/activate
-python -m pip install numpy==1.26.4 mujoco==3.4.0 onnxruntime==1.23.2
-SDK="$PWD/src/S10_sdk_deploy"
-P="$SDK/precision"
+set -euo pipefail
 OUT=$(mktemp -d)
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python "$P/verify.py" --suite flat --output "$OUT/bridge"
-for test in stress_si stress transverse sampled; do
-  python "$P/verify.py" --suite "$test" --output "$OUT/bridge" || exit 1
-done
-```
-
-此路径由 Python 执行官方模型，用 `bridge.cpp` 调用同一 C++ 控制头文件。与原厂 C++ runner 的 float 精度、算子实现和状态组装可能略有不同。额外可跑 `--suite ramp`。设置了 `S10_ROOT` 时脚本会从该绝对路径取资源，默认从本目录的上一级读取。脚本校验平地 XML 和权重的 SHA-256。
-
-## 原生对照
-
-以下命令接上节环境。须能读取上游基准提交且使用 Linux AArch64 或 x86_64。四个管道程序从同一份权重加载，链接 SDK 随附的 ONNX Runtime。原版头文件通过 `git archive` 单独提取。若没有提供 `ORIGINAL_S10_ROOT`，脚本只能对比改版的 OFF 路径，不能验证它与上游相同。请每次用空目录输出二进制和结果。
-
-```bash
+python3 -m venv "$OUT/venv"
+source "$OUT/venv/bin/activate"
+python -m pip install numpy==1.26.4 mujoco==3.4.0 onnxruntime==1.23.2
+REL=src/S10_sdk_deploy
+SDK="$PWD/$REL"
+P="$SDK/precision"
+export S10_ROOT="$SDK" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 REF=aebe93a7db39ecfec01af40ba269b8456b733d94
-mkdir "$OUT/stock"
-git archive "$REF" src/S10_sdk_deploy/run_policy src/S10_sdk_deploy/include \
-  | tar -x -C "$OUT/stock"
-ORIGINAL_S10_ROOT="$OUT/stock/src/S10_sdk_deploy" \
-  bash "$P/compile_runner.sh" "$OUT/bin"
-for test in passthrough flat sequences signed ramp curb transverse sampled; do
-  python "$P/verify.py" --suite "$test" --native-dir "$OUT/bin" \
-    --output "$OUT/native" --record || exit 1
-done
-```
-
-复查首版的两处问题时，使用相同的原厂 ONNX、接口和物理模型。再从首版提交取出策略头文件，复测正横移 60 秒与负横移遇到 8 mm 门槛的轨迹。
-
-```bash
 FIRST=ea234515cf15db258ffe1d3a936ea6b8877a31cf
-mkdir "$OUT/r1"
-git archive "$FIRST" src/S10_sdk_deploy/run_policy \
-  src/S10_sdk_deploy/precision/s10_level_walk.hpp | tar -x -C "$OUT/r1"
-OLD="$OUT/r1/src/S10_sdk_deploy"
-case "$(uname -m)" in
-  aarch64) arch=arm ;;
-  x86_64) arch=x86 ;;
-  *) exit 1 ;;
-esac
-ORT="$SDK/third_party/onnxruntime/$arch"
-c++ -std=c++17 -O2 -Wno-deprecated-declarations -DS10_LEVEL_WALK=1 \
-  -I"$OLD/run_policy" -I"$SDK/include/types" -I"$SDK/include/utils" \
-  -I"$SDK/third_party/eigen" -I"$ORT/include" "$P/policy_stream.cpp" \
-  -L"$ORT/lib" -Wl,-rpath,"$ORT/lib" -lonnxruntime -pthread -ldl -o "$OUT/r1/stream-R1"
-python "$P/prior.py" "$OUT/bin" "$OUT/r1/stream-R1" \
-  "$OLD/precision/s10_level_walk.hpp" "$OUT/native"
-cp -R "$OUT/bridge" "$OUT/native/bridge"
-python "$P/review.py" "$OUT/native"
+PREV=811393aca7c5e7c3ddf7326e6c009df26f257581
+mkdir -p "$OUT"/{stock,r1,r2,native/bridge}
+git archive "$REF" "$REL/run_policy" "$REL/include" | tar -x -C "$OUT/stock"
+git archive "$FIRST" "$REL/run_policy" "$REL/precision/s10_level_walk.hpp" | tar -x -C "$OUT/r1"
+git archive "$PREV" "$REL/run_policy" "$REL/precision/s10_level_walk.hpp" | tar -x -C "$OUT/r2"
+ORIGINAL_S10_ROOT="$OUT/stock/$REL" bash "$P/compile_runner.sh" "$OUT/bin"
+bash "$P/compile_history.sh" "$OUT/r1/$REL" "$OUT/r2/$REL" "$OUT/bin"
+D="$OUT/native"
+for name in passthrough flat sequences signed ramp curb transverse sampled; do
+  python "$P/verify.py" --native-dir "$OUT/bin" --suite "$name" --output "$D" --record
+done
+python "$P/prior.py" "$OUT/bin" "$OUT/bin/stream-R1" \
+  "$OUT/r1/$REL/precision/s10_level_walk.hpp" "$D"
+for test in lateral rolling; do
+  python "$P/load_sweep.py" --native-dir "$OUT/bin" "$test" "$D/$test.jsonl"
+done
+python "$P/traction.py" --native-dir "$OUT/bin" "$D/traction.jsonl"
 ```
 
-原生回放每步输入 43 个 float，包括重新进入标志、模式、外部指令、姿态、角速度、关节位置和速度。管道读回 `RobotAction::ConvertToMat` 五列共 80 个 float。力矩前馈非零或输出非有限值会让测试失败。平地的 `--record` 才会额外保存重渲染所需的 NPZ。若在容器内运行原生程序，请确保其能读到本次命令传入的模型路径。
+每次输入包括状态、模式和原始指令共 43 个 float，输出为位置、速度、增益和前馈共 80 个 float。使用原生对照时 PRISTINE、OFF、SI、POLICY、R1、R2-SI、R2-POLICY 独立编译。循环加载同一模型，按毫秒对齐物理时钟，不把进程通信耗时计入仿真时间。使用容器运行时需让管道程序能够读到正确的权重。未构建整个 ROS 工作区。
 
-本次实际验证覆盖 Linux ARM64 的四个原生回放程序，未重新构建整个 ROS 工作区。在已配置 ROS 2 Jazzy 和 colcon 的 Linux ARM64 上，以下仅编译 SDK。用 `OFF` 或 `POLICY` 替换 `SI` 可复核另两种配置。
+### 另一条复测路径
+
+接上文。额外干扰和内部状态观测使用 `bridge.cpp`，策略由 Python ONNX Runtime 推理，候选用同一个 C++ 头文件。起步前，向测试桥补入最后一帧中性策略输出以匹配原生初值。测试桥与原生实现可能受浮点精度和算子影响而出现轨迹差异，两个结果都保留。R2 桥从历史头文件构建。同一试验文件只允许新建，以免中断重跑混合两次的记录。
 
 ```bash
-source /opt/ros/jazzy/setup.bash
-colcon build --packages-up-to s10_sdk_deploy \
-  --cmake-args -DBUILD_PLATFORM=arm -DS10_LEVEL_WALK=SI
+for name in stress_si stress transverse sampled; do
+  python "$P/verify.py" --suite "$name" --output "$D/bridge"
+done
+git archive "$PREV" "$REL/precision/bridge.cpp" | tar -x -C "$OUT/r2"
+c++ -std=c++17 -O2 -fPIC -shared "$OUT/r2/$REL/precision/bridge.cpp" -o "$OUT/r2.so"
+for test in lateral rolling; do
+  python "$P/load_sweep.py" --prior-lib "$OUT/r2.so" "$test" "$D/bridge/$test.jsonl"
+done
+python "$P/traction.py" --prior-lib "$OUT/r2.so" "$D/bridge/traction.jsonl"
+python "$P/review.py" "$D"
 ```
 
-## 可选重渲染
+### 可选重绘
 
-需要有可用的 MuJoCo OpenGL 后端、Pillow 和带 libx264 的 FFmpeg。将字体路径改为本机可读的中文和拉丁字体。输出为 `$OUT/native/S10-SI.mp4`。省略 `--video` 可抽检九幅静帧。回放直接使用原生测试得到的 qpos，在固定机位重绘。接地条每格取 40 毫秒内的轮地平均法向力，以 10 N 为显示阈值。
+需可用的 MuJoCo OpenGL 后端、Pillow、中文和拉丁字体及带 libx264 的 FFmpeg。录制前会把四例在相同的原生环境重跑，逐项比对刚生成的 `$D` 表格。跨硬件时用本机重跑的整套数据。不要混用仓库和本地结果。
 
 ```bash
 python -m pip install Pillow
 export CJK_FONT=/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
 export LATIN_FONT=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
-python "$P/replay.py" "$OUT/native" --video
+python "$P/replay.py" "$D" --video
+python "$P/capture.py" "$OUT/bin" "$D"
+python "$P/compare_load.py" "$D" --video
 ```
 
-`evidence/` 只保存对照结果、环境和回放。根目录是原生结果，`bridge/` 包含额外干扰试验和可观察控制状态的横向门槛复测。运行记录中的控制与轨迹摘要按小端 float64 连续字节计算，用于同一环境逐点比对。跨编译器、CPU 和运行时请比较指标及轨迹，不要求哈希相同。
+`S10-SI.mp4` 用同一机位和 1 倍速度比较原版与 R3，各轮的接地条以 40 ms 平均法向力超过 10 N 为显示条件。`S10-R3.mp4` 以约 2 倍速度比较 R2 和 R3。每段结束时标注 END，额外停留 18 帧。橙色仅用来标示台阶，图表数值全部从轨迹重算。额外载荷用动力学参数模拟，画面不显示附加物体。省略 `--video` 可只输出静帧。两段都是静音仿真回放。

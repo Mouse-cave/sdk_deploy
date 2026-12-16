@@ -130,6 +130,17 @@ def simulate(start, library, commands, *, raw=False, detailed=True, delay=0,
     rng = np.random.default_rng(seed)
     previous = None
     try:
+        # A native runner already observed the warm-up. Give a fresh test
+        # bridge the last neutral target so it can make the same initial
+        # estimate. An idle policy call must not change any output.
+        if library and start.ticks > 150:
+            rest = (start.stock.pos.copy(), start.stock.vel.copy())
+            measured = np.concatenate((angles(d), d.sensordata[7:10]))
+            touched = library.simulate_tick(handle, np.zeros(3), measured,
+                                             d.qpos[7:23], d.qvel[6:22], *rest)
+            if (touched or not np.array_equal(rest[0], start.stock.pos) or
+                    not np.array_equal(rest[1], start.stock.vel)):
+                raise RuntimeError("Idle bridge changed the last warm-up target")
         for i, command in enumerate(cmds):
             policy_command = command*SCALE_CMD if raw else command
             step = stock.n
